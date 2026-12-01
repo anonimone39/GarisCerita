@@ -11,13 +11,13 @@ function coffeeBean(ctx, x, y, s = 1, rot = 0) {
 function cherry(ctx, x, y, s = 1) { circle(ctx, x, y, 15 * s); fillStroke(ctx, COFFEE_RED, 4); ellipse(ctx, x - 5 * s, y - 5 * s, 4 * s, 2.4 * s, -.6); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill(); }
 
 function coffeeTree(ctx, x, y, s, t, o = {}) {
-  const ripe = o.ripe == null ? 1 : o.ripe;
+  const ripe = o.ripe == null ? 1 : o.ripe, rust = o.rust || 0;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(Math.sin(t * 1.4 + x * .01) * .012);
   ellipse(ctx, 0, 6, 80, 16); ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fill();
   ctx.beginPath(); ctx.moveTo(-12, 0); ctx.quadraticCurveTo(-8, -120, -2, -230); ctx.lineTo(8, -230); ctx.quadraticCurveTo(8, -120, 14, 0); ctx.closePath(); fillStroke(ctx, '#7a4a2a', 6);
   const L = [[-1, -70, 70], [1, -100, 80], [-1, -140, 78], [1, -170, 72], [-1, -200, 64], [1, -226, 56], [0, -246, 40]];
-  L.forEach(([sd, ly, w], i) => { ctx.save(); ctx.translate(sd * 4, ly); ctx.rotate(sd * (1.0 - i * .07) + Math.sin(t * 1.8 + i) * .03); ellipse(ctx, sd * w * .55, 0, w * .62, w * .22); fillStroke(ctx, i % 2 ? COFFEE_LEAF : COFFEE_LEAF2, 5); ctx.restore(); });
-  if (ripe > 0) for (const [cx, cy] of [[-52, -82], [50, -112], [-58, -150], [56, -178], [-40, -206], [14, -128], [-14, -176]]) { ctx.save(); ctx.globalAlpha = clamp(ripe); cherry(ctx, cx, cy, 1 + (o.big ? .3 : 0)); cherry(ctx, cx + 20, cy + 10, .9); ctx.restore(); }
+  L.forEach(([sd, ly, w], i) => { ctx.save(); ctx.translate(sd * 4, ly); ctx.rotate(sd * (1.0 - i * .07) + Math.sin(t * 1.8 + i) * .03); ellipse(ctx, sd * w * .55, 0, w * .62, w * .22); fillStroke(ctx, mix(i % 2 ? COFFEE_LEAF : COFFEE_LEAF2, '#b08a2a', rust * .85), 5); if (rust > 0) for (let q = 0; q < 3; q++) { circle(ctx, sd * (w * .35 + q * 16), (q - 1) * 5, 6 * rust + 1); ctx.fillStyle = '#e8721c'; ctx.fill(); } ctx.restore(); });
+  if (ripe > 0 && rust < .5) for (const [cx, cy] of [[-52, -82], [50, -112], [-58, -150], [56, -178], [-40, -206], [14, -128], [-14, -176]]) { ctx.save(); ctx.globalAlpha = clamp(ripe); cherry(ctx, cx, cy, 1 + (o.big ? .3 : 0)); cherry(ctx, cx + 20, cy + 10, .9); ctx.restore(); }
   ctx.restore();
 }
 
@@ -143,7 +143,7 @@ const KOPI_ITEMS = {
   cup: (c, i, t, x, y, k) => cup(c, x, y, (i.s || 1) * k, t, { steam: i.steam }),
   bean: (c, i, t, x, y, k) => coffeeBean(c, x, y, (i.s || 1) * k, i.r || 0),
   cherry: (c, i, t, x, y, k) => cherry(c, x, y, (i.s || 1) * k),
-  ctree: (c, i, t, x, y, k) => coffeeTree(c, x, y, (i.s || 1) * k, t, { ripe: i.ripe, big: i.big }),
+  ctree: (c, i, t, x, y, k) => coffeeTree(c, x, y, (i.s || 1) * k, t, { ripe: i.ripe, big: i.big, rust: i.rust }),
   goat: (c, i, t, x, y, k) => goat(c, x, y, (i.s || 1) * k, t, { jump: i.jump, f: i.f, ph: i.ph }),
   mortar: (c, i, t, x, y, k) => mortar(c, x, y, (i.s || 1) * k, t, { on: i.on }),
   biara: (c, i, t, x, y, k) => sufiHouse(c, x, y, (i.s || 1) * k, t, { lit: i.lit }),
@@ -161,3 +161,5 @@ function arabiaLand(ctx) {
   ctx.restore();
 }
 KOPI_ITEMS.tableb = (c, i) => drawTable(c, i.x0, i.x1, i.y, i.y + 320);
+
+KOPI_ITEMS.flood = (c, i, t) => { const k = clamp((t - i.t0) / (i.t1 - i.t0)); if (k <= 0) return; const y = i.y - k * (i.h || 300); c.save(); c.globalAlpha = .78; c.fillStyle = '#3a9bd8'; c.beginPath(); c.moveTo(-100, y); for (let x = -100; x <= 1180; x += 40) c.lineTo(x, y + Math.sin(t * 4 + x * .03) * 10); c.lineTo(1180, 2000); c.lineTo(-100, 2000); c.closePath(); c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); c.restore(); };

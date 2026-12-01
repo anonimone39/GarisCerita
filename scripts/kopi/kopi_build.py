@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kopi_build.py setup|scenes : bangun folder kopi-ep04 dengan engine Jejak Sawit + props kopi + watermark"""
 import sys, os, shutil, importlib.util
-ROOT = '/home/user/GarisCerita'; K = f'{ROOT}/scripts/kopi'; SW = f'{ROOT}/scripts/jejak-sawit'; D = f'{ROOT}/kopi-ep04'
+ROOT = '/home/user/GarisCerita'; K = f'{ROOT}/scripts/kopi'; SW = f'{ROOT}/scripts/jejak-sawit'; D = f"{ROOT}/{os.environ.get('KD', 'kopi-ep04')}"
 spec = importlib.util.spec_from_file_location('build', f'{SW}/build.py'); B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
 B.part_dir = lambda n: D
 def setup():
@@ -22,4 +22,4 @@ function drawWM(ctx) { const im = document.getElementById('wm'); if (!im || !im.
     open(D + '/web/shots.js', 'w').write(open(f'{SW}/head.js').read() + '\n' + open(f'{K}/engine.js').read())
     print('setup ok')
 if sys.argv[1] == 'setup': setup()
-else: setup(); B.scenes(1, f'{K}/spec.py')
+else: setup(); B.scenes(1, f"{K}/{os.environ.get('SPEC', 'spec.py')}")
