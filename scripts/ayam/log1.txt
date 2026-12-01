@@ -1,0 +1,10 @@
+== voice: keep
+== aligning words to the voice
+matched 158 of 161 dur 65.93
+Pernahkah@0.00 kamu@0.44 membayangkan?@0.69 Ayam@2.43 yang@2.78 setiap@2.91 hari@3.25 kita@3.45 makan@3.70 ternyata@3.98 dulunya@4.35 adalah@4.81 hewan@5.13 liar@5.39 yang@5.67 hidup@5.82 di@6.16 dalam@6.23 hutan!@6.45 Jauh@7.27
+== music + sfx mix
+done (3136838, 2) rms dB -16.983469937343454
+== rendering shots with 4 workers
+== final mux
+done: /home/user/GarisCerita/sejarah-ayam-part1/sejarah-ayam-part1.mp4
+upload: /root/reels/Upload/sejarah-ayam-part1-upload.mp4  (delete the big sejarah-ayam-part1.mp4, silent.mp4, seg/ and stills/ when you are done)

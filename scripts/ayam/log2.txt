@@ -1,0 +1,7 @@
+== voice: keep
+== aligning words to the voice
+matched 159 of 159 dur 75.88
+Bayangkan,@0.00 seekor@1.03 ayam@1.41 yang@1.70 awalnya@1.82 hidup@2.20 di@2.56 hutan@2.64 Asia@2.92 Tenggara@3.21 akhirnya@3.53 bisa@4.05 ditemukan@4.31 hampir@4.75 di@5.14 seluruh@5.24 penjuru@5.59 dunia!@5.93 Setelah@6.78 mulai@7.07
+== music + sfx mix
+done (3575561, 2) rms dB -18.6970726221561
+== rendering shots with 4 workers

@@ -1,0 +1,47 @@
+import json
+LINES = json.load(open('/home/user/GarisCerita/sejarah-ayam-part4/script.json'))
+END_CARD = 68.0
+HK = lambda a, b, t0: [[a, 380, 92, t0 + .1, '#ffd23a', 1, t0 + 3.0], [b, 505, 92, t0 + .45, '#ffffff', 1, t0 + 3.0]]
+def MP(cam, **k): return dict(cam=cam, **k)
+H = lambda x, y, kind, s=1.2, at=None, **k: dict(k='hen', x=x, y=y, kind=kind, s=s, **({'at': at} if at is not None else {}), **k)
+SCENES = [
+ dict(s=0, e=5.77, tr='whip', m='bright', bg=dict(k='farm'),
+  items=[H(740, 1740, 'white', 1.4, peck=1), dict(k='leg', x=880, y=1330, s=1.3, at=4.3, r=-.3), dict(k='sparkle', x=300, y=1150, s=55, at=4.8)],
+  chars=[dict(c='SCI', x=300, y=1800, s=460, fc='happy', a='think')],
+  kin=HK('DUNIA KULINER', 'BERUBAH!', 0), tags=[['RIBUAN TAHUN', 540, 700, '#e07a1a', 2.75, 42]]),
+ dict(s=5.77, e=11.78, tr='whip', m='calm', bg=dict(k='farm'),
+  items=[dict(k='coop', x=830, y=1330, s=.85), H(470, 1750, 'hen', 1.3, peck=1), H(620, 1770, 'brown', 1.0, peck=1, ph=1)],
+  chars=[dict(c='FARM', x=200, y=1810, s=430, fc='smile', a='work')],
+  tags=[['MENYEBAR KE MANA-MANA', 540, 330, '#2f63c9', 6.69, 36], ['CARA BARU MEMELIHARA', 540, 450, '#3fa35b', 9.35, 38]]),
+ dict(s=11.78, e=17.09, tr='whip', m='bright', bg=dict(k='farm'),
+  items=[H(330, 1750, 'hen', 1.5, peck=1), dict(k='egg', x=640, y=1700, s=1.6, at=15.4), dict(k='egg', x=760, y=1730, s=1.4, at=15.65), dict(k='leg', x=860, y=1450, s=1.4, at=16.25, r=-.3)],
+  tags=[['BUKAN SEKADAR UNIK', 540, 330, '#7a4bc4', 13.49, 40], ['TELUR', 540, 450, '#e07a1a', 15.4, 44], ['DAGING', 540, 570, '#e0392f', 16.25, 44]]),
+ dict(s=17.09, e=23.46, tr='whip', m='triumph', bg=dict(k='cafe'),
+  items=[dict(k='tableb', x0=60, x1=1020, y=1560), dict(k='soup', x=300, y=1580, s=.8, at=18.7), dict(k='leg', x=560, y=1500, s=1.0, at=19.6, r=-.3), dict(k='sate', x=800, y=1560, s=.8, at=20.5)],
+  chars=[dict(c='ARAB', x=170, y=1810, s=400, fc='happy', a='cheer'), dict(c='CHIN', x=900, y=1810, s=400, f=-1, fc='happy', a='cheer')],
+  tags=[['HIDANGAN SEHARI-HARI', 540, 330, '#e07a1a', 19.54, 38], ['MAKANAN PERAYAAN', 540, 450, '#e0392f', 21.83, 40]]),
+ dict(s=23.46, e=26.92, tr='whip', m='bright', bg=dict(k='rays', a='#ffe0a0', b='#c4521a'),
+  items=[dict(k='soup', x=270, y=1250, s=1.0, at=24.65), dict(k='sate', x=800, y=1100, s=1.2, at=25.1), dict(k='leg', x=540, y=1050, s=1.5, at=25.5, r=-.4)],
+  tags=[['SETIAP WILAYAH', 540, 330, '#2f63c9', 23.6, 42], ['CARA MASAK BERBEDA', 540, 450, '#e07a1a', 25.95, 38]]),
+ dict(s=26.92, e=32.78, tr='whip', m='bright', bg=dict(k='cafe', top='#ffd9a0', bot='#e07a3a'),
+  items=[dict(k='flame', x=200, y=1560, s=1.2, at=27.3), dict(k='sate', x=200, y=1420, s=.9, at=27.4), dict(k='soup', x=560, y=1480, s=.9, at=28.2), dict(k='leg', x=860, y=1450, s=1.3, at=29.6, r=-.3), dict(k='sparkle', x=560, y=1100, s=55, at=31.65)],
+  chars=[dict(c='COOK', x=540, y=1810, s=380, fc='happy', a='work')],
+  tags=[['MEMANGGANG', 540, 330, '#e0392f', 27.3, 42], ['MEREBUS', 540, 450, '#2f63c9', 28.22, 42], ['MENGGORENG', 540, 570, '#e07a1a', 29.6, 42], ['BERBAGAI REMPAH', 540, 690, '#3fa35b', 31.65, 38]]),
+ dict(s=32.78, e=37.2, tr='whip', m='bright', bg=dict(k='map'), map=MP([[32.78, 720, 190, 1.3], [37.1, 730, 200, 1.4]], pins=[[770, 175, '', '#e0392f', 33.2, .9], [700, 232, '', '#e07a1a', 34.0, .9], [760, 240, '', '#3fa35b', 34.8, .9]]),
+  tags=[['ASIA', 540, 330, '#e0392f', 33.0, 46], ['MASAKAN TRADISIONAL', 540, 450, '#7a4bc4', 36.14, 38]]),
+ dict(s=37.2, e=41.94, tr='whip', m='bright', bg=dict(k='map'), map=MP([[37.2, 520, 100, 2.6], [41.9, 520, 100, 2.8]], pins=[[520, 95, '', '#2f63c9', 37.6, .8], [490, 85, '', '#e0392f', 38.3, .8]]),
+  tags=[['EROPA', 540, 330, '#2f63c9', 37.6, 46], ['PROTEIN HEWANI', 540, 450, '#e0392f', 40.48, 42]]),
+ dict(s=41.94, e=47.26, tr='whip', m='calm', bg=dict(k='sea', hor=900),
+  items=[dict(k='ship', kind='colon', x=250, y=1050, s=1.0, m=[800, 1050, 42.2, 47.0]), dict(k='hen', x=330, y=1000, kind='white', s=.6, m=[880, 1000, 42.2, 47.0])],
+  chars=[dict(c='ARAB', x=250, y=1800, s=420, fc='smile', a='wave')],
+  tags=[['PERDAGANGAN', 540, 330, '#2f63c9', 42.1, 42], ['PERPINDAHAN MANUSIA', 540, 450, '#e07a1a', 43.09, 36], ['JENIS BARU', 540, 570, '#3fa35b', 44.76, 42], ['TEMPAT BARU', 540, 690, '#7a4bc4', 45.9, 42]]),
+ dict(s=47.26, e=53.79, tr='whip', m='triumph', bg=dict(k='farm'),
+  items=[dict(k='barn', x=700, y=1320, s=.9, label='PETERNAKAN'), H(280, 1750, 'hen', 1.3, peck=1), dict(k='coins', n=12, at=51.35)],
+  tags=[['HEWAN TERNAK', 540, 330, '#3fa35b', 49.39, 42], ['NILAI EKONOMI', 540, 450, '#e0a52a', 51.35, 42], ['PERAN PENTING', 540, 570, '#e0392f', 52.2, 42]]),
+ dict(s=53.79, e=61.21, tr='whip', m='tense', bg=dict(k='farm'),
+  items=[H(230, 1750, 'jungle', 1.4), H(850, 1750, 'brown', 1.4, f=-1), dict(k='heart', x=540, y=1450, s=1.6, at=56.65), H(540, 1760, 'white', 1.9, at=58.96), dict(k='sparkle', x=420, y=1200, s=60, at=59.2), dict(k='sparkle', x=680, y=1180, s=55, at=59.5)],
+  tags=[['PERKAWINAN SILANG', 540, 330, '#e0392f', 57.89, 40], ['PEMULIAAN TERARAH', 540, 450, '#7a4bc4', 58.96, 40]]),
+ dict(s=61.21, e=75, tr='cut', m='calm', bg=dict(k='farm', top='#9fc0e0', bot='#e8eef6'),
+  items=[H(230, 1750, 'jungle', 1.2), H(760, 1760, 'white', 2.0), dict(k='q', x=540, y=1050, s=1.8, at=62.0)],
+  kin=[['SANGAT BERBEDA', 430, 92, 62.77, '#ffd23a']], tags=[['AYAM MODERN', 540, 330, '#2f63c9', 62.5, 44]], pill=['Bersambung ke Part 5', 68.0, 1620]),
+]
