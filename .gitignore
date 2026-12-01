@@ -12,3 +12,5 @@ skills/stick-figure/engine/kitpath.txt
 **/stills/
 .DS_Store
 __pycache__/
+scripts/ayam/log*.txt
+scripts/ayam/render_all.log
