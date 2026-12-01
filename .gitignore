@@ -11,3 +11,4 @@ skills/stick-figure/engine/kitpath.txt
 *.wav
 **/stills/
 .DS_Store
+__pycache__/
