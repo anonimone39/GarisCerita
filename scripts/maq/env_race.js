@@ -35,6 +35,7 @@ function trackBG(ctx, t, cam, o = {}) {
   ctx.fillStyle = rain ? '#3a3f4a' : '#4a4f5a'; ctx.fillRect(-1200, 1220, 3500, 560);
   const off = (t * spd) % 160; for (let X = -1200 - off; X < 2400; X += 160) { ctx.fillStyle = (Math.round((X + off) / 160) % 2) ? '#e0392f' : '#f6f1e8'; ctx.fillRect(X, 1190, 160, 36); ctx.fillRect(X, 1774, 160, 36); }
   ctx.fillStyle = 'rgba(255,255,255,.85)'; for (let X = -1200 - (t * spd) % 260; X < 2400; X += 260) ctx.fillRect(X, 1494, 150, 14);
+  if (o.fog) { const fg = ctx.createLinearGradient(0, 700, 0, 1700); fg.addColorStop(0, 'rgba(240,244,250,.0)'); fg.addColorStop(.5, 'rgba(240,244,250,.55)'); fg.addColorStop(1, 'rgba(240,244,250,.1)'); ctx.fillStyle = fg; ctx.fillRect(-1200, 700, 3500, 1000); }
   if (rain) { ctx.fillStyle = 'rgba(60,70,90,.28)'; ctx.fillRect(-1200, -1200, 3500, 4000); ctx.strokeStyle = 'rgba(210,225,245,.7)'; ctx.lineWidth = 4; for (let i = 0; i < 90; i++) { const R = rng(i + 5); const X = R() * 1300 - 100, ph = (t * 1.6 + R()) % 1, Y = ph * 2100 - 100; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - 30, Y + 70); ctx.stroke(); } const fg = ctx.createLinearGradient(0, 900, 0, 1500); fg.addColorStop(0, 'rgba(235,240,248,.0)'); fg.addColorStop(.5, 'rgba(235,240,248,.35)'); fg.addColorStop(1, 'rgba(235,240,248,0)'); ctx.fillStyle = fg; ctx.fillRect(-1200, 900, 3500, 600); }
 }
 function garageBG(ctx, t, cam) {
@@ -62,3 +63,5 @@ const RACE_ITEMS = {
   finish: (c, i, t, x, y, k) => finishFlag(c, x, y, (i.s || 1) * k, t),
   trophy: (c, i, t, x, y, k) => trophyProp(c, x, y, (i.s || 1) * k, t),
 };
+
+function flash(ctx, a) { if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(a); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
