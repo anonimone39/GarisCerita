@@ -14,3 +14,4 @@ skills/stick-figure/engine/kitpath.txt
 __pycache__/
 scripts/ayam/log*.txt
 scripts/ayam/render_all.log
+scripts/kapal/log.txt
