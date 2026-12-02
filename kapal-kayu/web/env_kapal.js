@@ -63,3 +63,13 @@ const KAPAL_ITEMS = {
   pyr: (c, i, t, x, y, k) => pyramidProp(c, x, y, (i.s || 1) * k),
   relief: (c, i, t, x, y, k) => reliefSlab(c, x, y, (i.s || 1) * k, t),
 };
+
+// kartu kalender dengan teks tahun yang selalu muat di dalam kotak
+function calendarFit(ctx, x, y, s, year, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.font = '700 140px Poppins'; const w = ctx.measureText(year).width; ctx.restore();
+  const fs = Math.min(140, 140 * 340 / Math.max(w, 1));
+  ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(a); ctx.scale(s * backOut(clamp(a)), s * backOut(clamp(a)));
+  rrect(ctx, -200, -180, 400, 360, 24); fillStroke(ctx, '#fff8e6', 8); rrect(ctx, -200, -180, 400, 90, [24, 24, 0, 0]); fillStroke(ctx, '#e0392f', 8); for (const cx of [-110, 110]) { rrect(ctx, cx - 10, -210, 20, 60, 8); fillStroke(ctx, '#6a5a4a', 5); }
+  text(ctx, year, 0, 40, fs, INK, 'transparent', 0, 'Poppins', 700); ctx.restore();
+}
+KAPAL_ITEMS.cal = (c, i, t, x, y, k) => calendarFit(c, x, y, (i.s || 1), i.year || '', k);

@@ -55,7 +55,7 @@ SCENES = [
   items=[dict(k='ship', kind='colon', x=540, y=1080, s=1.1, f=1), dict(k='seal', x=800, y=520, s=1.4, label='UNESCO', at=82.02), dict(k='cal', x=280, y=560, s=.9, year='2017', at=83.13)],
   tags=[['DIAKUI UNESCO', 540, 330, '#2f63c9', 82.02, 42]]),
  dict(s=84.33, e=89.33, tr='whip', m='tense', bg=dict(k='sea', hor=900),
-  items=[dict(k='ship', kind='tanker', x=540, y=1050, s=1.2, f=1), dict(k='cal', x=840, y=1580, s=.7, year='1800-an', at=85.5)],
+  items=[dict(k='ship', kind='tanker', x=540, y=1050, s=1.2, f=1), dict(k='cal', x=800, y=1560, s=.9, year='1800-an', at=85.5)],
   kin=HK('ERA KAYU', 'BERAKHIR?', 84.33), tags=[['BESI DAN BAJA', 540, 820, '#7a8494', 86.35, 42], ['KAPAL BESAR', 540, 940, '#2f63c9', 88.35, 42]]),
  dict(s=89.33, e=95.9, tr='whip', m='calm', bg=dict(k='sea', hor=900),
   items=[dict(k='cadik', x=620, y=1050, s=.95)],
