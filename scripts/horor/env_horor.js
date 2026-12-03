@@ -63,7 +63,7 @@ function phoneProp(ctx, x, y, s, t, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   rrect(ctx, -190, -380, 380, 760, 44); fillStroke(ctx, '#15171e', 9); rrect(ctx, -166, -330, 332, 650, 14); fillStroke(ctx, '#0a0e1a', 3);
   ctx.save(); rrect(ctx, -166, -330, 332, 650, 14); ctx.clip(); const g = ctx.createLinearGradient(0, -330, 0, 320); g.addColorStop(0, '#1a2a4a'); g.addColorStop(1, '#2c3c5c'); ctx.fillStyle = g; ctx.fillRect(-170, -330, 340, 650);
-  if (o.photo) { bedProp(ctx, -20, 130, .55, t, {}); ghostProp(ctx, 120, 140, .5, t, { sit: 1, comb: 1, a: 1 }); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(-170, -330, 340, 650); }
+  if (o.photo) { bedProp(ctx, -50, 150, .5, t, {}); if (o.photo >= 2) ghostProp(ctx, 90, 200, .8, t, { sit: 1, comb: 1, a: 1 }); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(-170, -330, 340, 650); }
   ctx.restore(); text(ctx, o.label || '03:00', 0, -350, 30, '#fff', INK, 5, 'Poppins', 700);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gg = ctx.createRadialGradient(0, 0, 40, 0, 0, 480); gg.addColorStop(0, 'rgba(120,160,255,.18)'); gg.addColorStop(1, 'rgba(120,160,255,0)'); ctx.fillStyle = gg; ctx.fillRect(-500, -500, 1000, 1000); ctx.restore();
   ctx.restore();
