@@ -37,6 +37,7 @@ function ghostProp(ctx, x, y, s, t, o = {}) {
   if (o.comb) { rrect(ctx, 28, dressTop - 4, 40, 14, 4); fillStroke(ctx, '#7a4a2a', 3); }
   const hy = dressTop - 70; circle(ctx, 0, hy, 52); fillStroke(ctx, '#e8ecf4', 6);
   ctx.beginPath(); ctx.moveTo(-60, hy - 20); ctx.quadraticCurveTo(-70, hy - 70, 0, hy - 66); ctx.quadraticCurveTo(70, hy - 70, 60, hy - 20); ctx.quadraticCurveTo(70 + Math.sin(t * 1.5) * 6, hy + 160, 54, hy + 230); ctx.lineTo(24, hy + 220); ctx.quadraticCurveTo(30, hy + 40, 0, hy + 4); ctx.quadraticCurveTo(-30, hy + 40, -24, hy + 220); ctx.lineTo(-54, hy + 230); ctx.quadraticCurveTo(-70 - Math.sin(t * 1.5) * 6, hy + 160, -60, hy - 20); ctx.closePath(); fillStroke(ctx, '#0c0c12', 6);
+  if (o.wet) for (let i = 0; i < 3; i++) { const ph = (t * .9 + i * .33) % 1; ctx.globalAlpha = (1 - ph) * .9 * clamp(a); circle(ctx, -40 + i * 40, hy + 236 + ph * 90, 7); ctx.fillStyle = '#9ad0f0'; ctx.fill(); ctx.globalAlpha = clamp(a) * .92; }
   if (o.eyes) { for (const ex of [-14, 14]) { circle(ctx, ex, hy - 4, 8); ctx.fillStyle = '#ff4a3a'; ctx.fill(); } }
   ctx.restore();
 }
@@ -70,7 +71,7 @@ function phoneProp(ctx, x, y, s, t, o = {}) {
 }
 function knockRipple(ctx, x, y, t, ts) { for (const t0 of ts) { const k = (t - t0) / .7; if (k < 0 || k > 1) continue; ctx.save(); ctx.globalAlpha = (1 - k) * .9; ctx.lineWidth = 8; ctx.strokeStyle = '#ffd9a0'; circle(ctx, x, y, 30 + k * 130); ctx.stroke(); circle(ctx, x, y, 14 + k * 60); ctx.stroke(); ctx.restore(); } }
 const HOROR_ITEMS = {
-  ghost: (c, i, t, x, y, k) => ghostProp(c, x, y, (i.s || 1) * k, t, { sit: i.sit, f: i.f, comb: i.comb, eyes: i.eyes, a: i.a }),
+  ghost: (c, i, t, x, y, k) => ghostProp(c, x, y, (i.s || 1) * k, t, { sit: i.sit, f: i.f, comb: i.comb, eyes: i.eyes, a: i.a, wet: i.wet }),
   bed: (c, i, t, x, y, k) => bedProp(c, x, y, (i.s || 1) * k, t, { sleep: i.sleep }),
   wardrobe: (c, i, t, x, y, k) => wardrobe(c, x, y, (i.s || 1) * k, t, { open: i.open, eyes: i.eyes }),
   phone: (c, i, t, x, y, k) => phoneProp(c, x, y, (i.s || 1) * k, t, { photo: i.photo, label: i.label }),
