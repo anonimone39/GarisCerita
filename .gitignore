@@ -18,3 +18,5 @@ scripts/kapal/log.txt
 scripts/bakso/log.txt
 scripts/maq/log.txt
 scripts/horor/log.txt
+scripts/horor/render2.log
+scripts/horor/log_*.txt
