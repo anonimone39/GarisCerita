@@ -9,7 +9,7 @@ END_CARD = S[32] + 3.0
 def TG(a, text, col, off, y, size=42): return [text, 540, y, col, round(S[a] + off, 2), size]
 def HK(a, t1, t2, size=88): t0 = S[a]; return [[t1, 380, size, round(t0 + .1, 2), '#ffd23a', 1, round(t0 + 3.0, 2)], [t2, 505, size, round(t0 + .45, 2), '#ffffff', 1, round(t0 + 3.0, 2)]]
 def sc(a, b, bg, items=(), chars=(), tags=(), kin=(), tr='cut', m='bright', **k): return dict(s=S[a], e=S[b + 1], tr=tr, m=m, bg=bg, items=list(items), chars=list(chars), tags=list(tags), kin=list(kin), **k)
-KOS = lambda lamp=.85: dict(k='kos', lamp=lamp)
+KOS = lambda lamp=.85: dict(k='kos', lamp=lamp, bright=1)
 OFFICE = dict(k='kantor', dead=False)
 BAYU = lambda x, y, s=430, **k: dict(c='BUDI', x=x, y=y, s=s, **k)
 PC = lambda x, y, s=1.0, **k: dict(k='pocong', x=x, y=y, s=s, **k)

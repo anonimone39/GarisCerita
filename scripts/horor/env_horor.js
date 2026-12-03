@@ -2,7 +2,7 @@
 const darkOverlay = (ctx, a = .45) => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const g = ctx.createRadialGradient(540, 980, 280, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,10,0)'); g.addColorStop(1, `rgba(0,0,10,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); };
 function kosRoomBG(ctx, t, cam, o = {}) {
   const lamp = o.lamp == null ? .6 : o.lamp * (.85 + .15 * Math.sin(t * 17) * Math.sin(t * 5.3));
-  applyCam(ctx, cam, .25); const g = ctx.createLinearGradient(0, -200, 0, 1500); g.addColorStop(0, '#1a2434'); g.addColorStop(1, '#2c3c4c'); ctx.fillStyle = g; ctx.fillRect(-1200, -1200, 3500, 3200);
+  applyCam(ctx, cam, .25); const g = ctx.createLinearGradient(0, -200, 0, 1500); g.addColorStop(0, o.bright ? '#3a5470' : '#1a2434'); g.addColorStop(1, o.bright ? '#5a7a92' : '#2c3c4c'); ctx.fillStyle = g; ctx.fillRect(-1200, -1200, 3500, 3200);
   ctx.fillStyle = 'rgba(255,255,255,.04)'; for (let i = -6; i < 14; i++) ctx.fillRect(i * 110, -1200, 40, 3200);
   rrect(ctx, 690, 360, 290, 420, 10); fillStroke(ctx, '#3a4a5c', 8);
   const wg = ctx.createLinearGradient(0, 380, 0, 760); wg.addColorStop(0, '#1a2a5a'); wg.addColorStop(1, '#3a4a8a'); ctx.save(); rrect(ctx, 700, 370, 270, 400, 6); ctx.clip(); ctx.fillStyle = wg; ctx.fillRect(690, 360, 290, 420); circle(ctx, 880, 470, 46); ctx.fillStyle = '#fff3c4'; ctx.fill(); ctx.restore(); line(ctx, 835, 370, 835, 770, 8, '#3a4a5c'); line(ctx, 700, 570, 970, 570, 8, '#3a4a5c');

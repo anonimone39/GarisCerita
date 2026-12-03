@@ -29,12 +29,12 @@ function notifPhone(ctx, x, y, s, t, o = {}) {
   rrect(ctx, -190, -380, 380, 760, 44); fillStroke(ctx, '#15171e', 9); rrect(ctx, -166, -340, 332, 680, 14); fillStroke(ctx, '#e8eef8', 3);
   text(ctx, '02:00', 0, -290, 40, '#2a2f3a', 'transparent', 0, 'Poppins', 700);
   rrect(ctx, -146, -230, 292, 180, 18); fillStroke(ctx, '#fff', 5); text(ctx, 'ULASAN BARU', 0, -196, 24, '#7a4bc4', 'transparent', 0, 'Poppins', 700);
-  text(ctx, 'Pocong magang minta nilai.', 0, -150, 20, '#2a2f3a', 'transparent', 0, 'Poppins', 700); text(ctx, 'Tolong kasih bintang lima, ya', 0, -112, 20, '#2a2f3a', 'transparent', 0, 'Poppins', 700);
+  text(ctx, 'Pocong magang minta nilai.', 0, -150, 17, '#2a2f3a', 'transparent', 0, 'Poppins', 700); text(ctx, 'Tolong kasih bintang lima, ya', 0, -112, 16, '#2a2f3a', 'transparent', 0, 'Poppins', 700);
   const ts = o.starsAt || []; for (let i = 0; i < 5; i++) { const k = backOut(clamp((t - (ts[i] == null ? 1e9 : ts[i])) / .35)); star5(ctx, -112 + i * 56, 40, 24 * (k > 0 ? k : .0001) + .001, 0, k > 0 ? '#ffd23a' : '#d8d8e0'); if (k <= 0) { star5(ctx, -112 + i * 56, 40, 24, 0, '#d8d8e0'); } }
   ctx.restore();
 }
 const POCONG_ITEMS = {
-  pocong: (c, i, t, x, y, k) => pocongProp(c, x, y, (i.s || 1) * k, t, { hop: i.hop, fall: i.fall != null ? (Array.isArray(i.fall) ? clamp(kf(t, i.fall)) : i.fall) : 0, tremble: i.tremble, f: i.f, face: i.face, blush: i.blush, glasses: i.glasses, look: i.look, tilt: i.tilt, ph: i.ph }),
+  pocong: (c, i, t, x, y, k) => pocongProp(c, x, y, (i.s || 1) * k * 1.4, t, { hop: i.hop, fall: i.fall != null ? (Array.isArray(i.fall) ? clamp(kf(t, i.fall)) : i.fall) : 0, tremble: i.tremble, f: i.f, face: i.face, blush: i.blush, glasses: i.glasses, look: i.look, tilt: i.tilt, ph: i.ph }),
   desk: (c, i, t, x, y, k) => deskProp(c, x, y, (i.s || 1) * k, t, {}),
   notif: (c, i, t, x, y, k) => notifPhone(c, x, y, (i.s || 1) * k, t, { starsAt: i.starsAt }),
 };
