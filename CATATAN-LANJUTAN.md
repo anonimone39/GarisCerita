@@ -10,6 +10,10 @@ Pindahkan sesi ke `~/reels/Project`, lalu kirim:
 
 Cara pemasangan dan cek kesiapan ada di [PEMASANGAN.md](PEMASANGAN.md).
 
+## Pembaruan sesi cloud (Desember 2026)
+
+Semua video baru (Cabai, Demak, Jejak Sawit, Kopi, Ayam, Kapal Kayu, Bakso, Mie, Maqmaquen, Horor) dibuat di sesi cloud. Panduan lengkap alur kerja, indeks video, dan pelajaran ada di [docs/PANDUAN-PRODUKSI-CLOUD.md](docs/PANDUAN-PRODUKSI-CLOUD.md). Caption, judul, dan deskripsi playlist tersimpan di [docs/caption](docs/caption). Naskah dan catatan fakta di [docs/naskah](docs/naskah). MP4 tidak masuk git; backup video secara terpisah.
+
 ## Yang sudah selesai
 
 - Skill `/stick-figure` terpasang di Mac (paket asli untuk Windows, sudah disesuaikan untuk macOS).
