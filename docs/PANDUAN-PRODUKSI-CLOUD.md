@@ -52,6 +52,11 @@ export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome NODE_PATH=/ho
 Naskah tanpa video: `docs/naskah/mie_ayam.md`, `horor_komedi_kuntilanak_seblak.md` (draf Adegan 1–5 buatan Claude; penutup dari pengguna). Naskah mie ayam dan bakso sudah ada; bakso sudah jadi video.
 Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_race.js (mobil, trek, flash), env_kapal.js (papan kapal, kalender muat), env_bakso.js (mangkuk, gerobak), env_horor.js/env_horor2.js (kos, lorong, kantor, lift, hantu, ponsel), env_pocong.js, env_mie.js.
 
+## Kartu penutup subscribe (semua video)
+- Setiap video harus berakhir dengan ajakan subscribe. Video baru: masukkan ajakan di narasi dan kartu `subbtn` (lihat tisu, air), atau tempelkan kartu standar: `bash scripts/outro/add_outro.sh /root/reels/Upload/<nama>-upload.mp4` (menambah 4,6 detik tanpa render ulang; cadangan asli di `/root/reels/sebelum_outro/`).
+- Kartu standar dibuat dari `scripts/outro/outro_build.py` lalu dipotong 4,6 detik menjadi `/root/reels/outro-subscribe.mp4`.
+- Skill ringkasan alur: `skills/garis-cerita-video/SKILL.md`.
+
 ## Pelajaran (hindari kesalahan berulang)
 - Di adegan peta (`bg:map`), item dan karakter ikut skala/kamera peta; tulisan dan kin tidak. Gunakan tag/kin untuk teks.
 - `calendarCard` asli meluap untuk teks panjang; gunakan versi `calendarFit` (env_kapal.js).
