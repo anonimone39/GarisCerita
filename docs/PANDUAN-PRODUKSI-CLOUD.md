@@ -57,6 +57,10 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 - Kartu standar dibuat dari `scripts/outro/outro_build.py` lalu dipotong 4,6 detik menjadi `/root/reels/outro-subscribe.mp4`.
 - Skill ringkasan alur: `skills/garis-cerita-video/SKILL.md`.
 
+## Memasang skill
+- Di repo: `skills/garis-cerita-video/` dan tautan proyek `.claude/skills/garis-cerita-video` (otomatis terbaca saat sesi dibuka di repo ini).
+- Di mesin sendiri: `ln -s <repo>/skills/garis-cerita-video ~/.claude/skills/garis-cerita-video`, lalu jalankan `/garis-cerita-video` atau minta "buatkan naskah/video sejarah ...".
+
 ## Pelajaran (hindari kesalahan berulang)
 - Di adegan peta (`bg:map`), item dan karakter ikut skala/kamera peta; tulisan dan kin tidak. Gunakan tag/kin untuk teks.
 - `calendarCard` asli meluap untuk teks panjang; gunakan versi `calendarFit` (env_kapal.js).
