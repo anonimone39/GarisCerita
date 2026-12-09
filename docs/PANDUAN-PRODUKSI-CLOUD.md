@@ -44,6 +44,7 @@ export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome NODE_PATH=/ho
 | Kereta api pertama di Indonesia | `kereta-pertama` | scripts/kereta/kereta_build.py | 90 s |
 | Sejarah padi di Indonesia | `padi` | scripts/padi/padi_build.py | 98 s |
 | Sejarah tisu | `tisu` | scripts/tisu/tisu_build.py | 80 s |
+| Sejarah air mineral | `air` | scripts/air/air_build.py | 93 s |
 | Maqmaquen (balapan) | `maqmaquen` | scripts/maq/maq_build.py | 6 menit 43 s |
 | Horor: Kamar Tujuh | `horor-kamar7` | scripts/horor/horor_build.py | 107 s |
 | Horor: Video Call, Lantai 13 | `horor-videocall`, `horor-lantai13` | scripts/horor/horor2_build.py <folder> spec_vc.py / spec_l13.py | 73 s / 82 s |
