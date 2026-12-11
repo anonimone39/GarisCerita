@@ -69,3 +69,5 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 - `make.sh` menghitung adegan dari `grep -c "SHOTS.push"`; build.py menambah komentar penanda.
 - Kata dengan tanda hubung dibaca TTS; tulis "bak so" bila perlu.
 - Watermark pada video lama tanpa render ulang: ffmpeg overlay logo 172 px di (30,34), CRF 21.
+
+| sambal | scripts/sambal/sambal_build.py | 38 s, resep sambal terasi (format resep) |
