@@ -36,3 +36,6 @@ MP4 tidak masuk git (`.gitignore`); video jadi ada di `/root/reels/Upload/` (hil
 - Gunakan `calendarFit` (kartu kalender yang muat teks tahun panjang) dan jangan memakai `sawah`, `village`, `garden` (latar menampilkan pilar aneh); pakai `farm`, `highland`, `rays`, `plain`.
 - Berkas sementara render (`audio/`, `seg/`) jangan di-commit sebelum dibersihkan; log render di `.gitignore`.
 - Pengaman melarang `rm -rf $var/...`; tulis `"${d:?}/..."`.
+
+## Format lain
+- Video resep ASMR tanpa narasi bergaya lukisan: lihat skill `resep-asmr-ghibli`.
