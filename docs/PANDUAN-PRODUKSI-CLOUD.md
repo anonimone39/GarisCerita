@@ -71,3 +71,5 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 - Watermark pada video lama tanpa render ulang: ffmpeg overlay logo 172 px di (30,34), CRF 21.
 
 | sambal | scripts/sambal/sambal_build.py | 38 s, resep sambal terasi (format resep) |
+
+| nasi-uduk | scripts/nasiuduk/uduk_build.py | sekitar 95 s, fiksi pedagang nasi uduk malam |
