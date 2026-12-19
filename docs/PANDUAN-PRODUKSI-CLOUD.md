@@ -73,3 +73,5 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 | sambal | scripts/sambal/sambal_build.py | 38 s, resep sambal terasi (format resep) |
 
 | nasi-uduk | scripts/nasiuduk/uduk_build.py | sekitar 95 s, fiksi pedagang nasi uduk malam |
+
+| hp-sejarah | scripts/hp/hp_build.py | sekitar 85 s, sejarah handphone |
