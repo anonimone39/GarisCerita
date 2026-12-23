@@ -34,3 +34,5 @@ scripts/hp/log.txt
 scripts/batik/log.txt
 /*/seg/
 /*/audio/
+scripts/kota/*.log
+scripts/kota/log_*.txt
