@@ -32,3 +32,5 @@ scripts/sambal/log.txt
 scripts/nasiuduk/log.txt
 scripts/hp/log.txt
 scripts/batik/log.txt
+/*/seg/
+/*/audio/
