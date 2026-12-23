@@ -83,7 +83,39 @@ function sungaiProp(ctx, x, y, s, t, o = {}) {
   if (o.clean) for (let i = 0; i < 9; i++) { const k = (t * .4 + i / 9) % 1, fx = -480 + i * 120, fy = -130 - k * 260; ctx.save(); ctx.globalAlpha = 1 - k; for (let a = 0; a < 5; a++) { circle(ctx, fx + Math.cos(a * 1.26) * 16, fy + Math.sin(a * 1.26) * 16, 11); ctx.fillStyle = '#fff'; ctx.fill(); } circle(ctx, fx, fy, 8); ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.restore(); }
   ctx.restore();
 }
+function masjidProp(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rrect(ctx, -200, -190, 400, 190, 8); fillStroke(ctx, '#f2ead8', 8);
+  ctx.beginPath(); ctx.moveTo(-130, -190); ctx.bezierCurveTo(-130, -360, 130, -360, 130, -190); ctx.closePath(); fillStroke(ctx, '#2f8f6a', 8);
+  line(ctx, 0, -318, 0, -386, 8, INK); circle(ctx, 0, -396, 12); fillStroke(ctx, '#f2c230', 4);
+  rrect(ctx, 225, -330, 50, 330, 8); fillStroke(ctx, '#f2ead8', 7); ctx.beginPath(); ctx.moveTo(215, -330); ctx.lineTo(250, -400); ctx.lineTo(285, -330); ctx.closePath(); fillStroke(ctx, '#2f8f6a', 6);
+  rrect(ctx, -46, -120, 92, 120, [46, 46, 0, 0]); fillStroke(ctx, '#5a3a22', 6);
+  ctx.restore();
+}
+function prasastiProp(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ellipse(ctx, 0, 6, 210, 22); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-170, 0); ctx.quadraticCurveTo(-200, -260, -40, -330); ctx.quadraticCurveTo(140, -360, 180, -200); ctx.quadraticCurveTo(200, -70, 160, 0); ctx.closePath(); fillStroke(ctx, '#8a8f99', 9);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const px = -110 + c * 36 + (r % 2) * 10, py = -240 + r * 44; line(ctx, px, py, px + 18, py + (c % 3 - 1) * 10, 6, '#4a4f59'); }
+  ctx.restore();
+}
+function dulangProp(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x + Math.sin(t * 4) * 14, y); ctx.rotate(Math.sin(t * 4) * .06); ctx.scale(s, s);
+  ellipse(ctx, 0, -40, 230, 70); fillStroke(ctx, '#8a5a2e', 9); ellipse(ctx, 0, -50, 190, 48); fillStroke(ctx, '#5aa8d8', 6);
+  for (let i = 0; i < 9; i++) { const gx = -120 + (i % 5) * 60, gy = -52 + Math.floor(i / 5) * 22; circle(ctx, gx, gy, 11 + (i % 3) * 3); fillStroke(ctx, '#f2c230', 4); }
+  ctx.restore();
+}
+function daunProp(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rrect(ctx, -26, -260, 52, 260, 14); fillStroke(ctx, '#6a4a2a', 8);
+  for (let i = 0; i < 7; i++) { ctx.save(); ctx.translate(0, -255); ctx.rotate(-1.9 + i * .63 + Math.sin(t * 1.5 + i) * .04); ellipse(ctx, 0, -130, 38, 140); fillStroke(ctx, i % 2 ? '#3f8a3a' : '#5aa84a', 6); ctx.restore(); }
+  ctx.restore();
+}
 const KOTA_ITEMS = {
+  masjid: (c, i, t, x, y, k) => masjidProp(c, x, y, (i.s || 1) * k, t),
+  prasasti: (c, i, t, x, y, k) => prasastiProp(c, x, y, (i.s || 1) * k, t),
+  dulang: (c, i, t, x, y, k) => dulangProp(c, x, y, (i.s || 1) * k, t),
+  aren: (c, i, t, x, y, k) => daunProp(c, x, y, (i.s || 1) * k, t),
   plang: (c, i, t, x, y, k) => plang(c, x, y, (i.s || 1) * k, t, { label: i.label, col: i.col }),
   benteng: (c, i, t, x, y, k) => benteng(c, x, y, (i.s || 1) * k, t),
   hiu: (c, i, t, x, y, k) => hiuProp(c, x, y, (i.s || 1) * k, t, { f: i.f }),
