@@ -27,7 +27,7 @@ def scene(n, bg, items=(), chars=(), tags=(), hook=None, m='bright', **k):
     return dict(s=S[n], e=S[n + 1], tr='whip', m=m, bg=bg, items=list(items), chars=list(chars), tags=tg, kin=kin, **k)
 def T(text, col, off, y=660, size=46): return (text, col, off, y, size)
 def outro(n, question, items=()):
-    sc = scene(n, R('#ffe8a0', '#e0392f'), list(items) + [dict(k='subbtn', x=540, y=900, s=1.4, t0=round(E[n] - 1.6, 2))], hook=question, m='triumph', pill=['Tulis di komentar ya!', round(E[n] + 1.0, 1), 1620])
+    sc = scene(n, R('#ffe8a0', '#e0392f'), list(items) + [dict(k='subbtn', x=540, y=900, s=1.4, t0=round(E[n] - 1.6, 2))], hook=question, m='triumph', pill=['Tulis di komentar ya!', round(E[n] + 1.0, 1), 1180])
     sc['tr'] = 'cut'; sc['e'] = E[n] + 2.8
     return sc
 RED, BLUE, GOLD, GREEN, BROWN, NAVY = '#d9382a', '#2f63c9', '#e0a020', '#2f8f4a', '#8a5a2e', '#1f4a8a'
