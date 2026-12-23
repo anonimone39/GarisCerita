@@ -223,6 +223,7 @@ Object.assign(ITEM, KAPAL_ITEMS);
 Object.assign(ITEM, AIR_ITEMS);
 Object.assign(ITEM, TISU_ITEMS);
 Object.assign(ITEM, BATIK_ITEMS);
+Object.assign(ITEM, KOTA_ITEMS);
 
 // SHOTS.push (scene 0)
 // SHOTS.push (scene 1)
