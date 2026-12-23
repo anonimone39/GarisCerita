@@ -79,4 +79,4 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 | batik | scripts/batik/batik_build.py | sekitar 75 s, sejarah batik |
 
 | kota-jakarta, kota-surabaya, kota-bandung, kota-semarang, kota-banyuwangi | scripts/kota (CITY=nama, render_all.sh) | sekitar 45-55 s, asal nama kota |
-| kota-medan, kota-makassar, kota-yogyakarta, kota-bogor, kota-palembang | scripts/kota (setup2.py, KOTA="..." redo.sh) | sekitar 60-75 s, asal nama kota |
+| kota-medan, kota-makassar, kota-yogyakarta, kota-bogor, kota-palembang | scripts/kota (setup2.py, KOTA="..." redo.sh) | sekitar 51-55 s, asal nama kota |
