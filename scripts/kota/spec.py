@@ -154,5 +154,5 @@ elif CITY == 'palembang':
      scene(7, FARM, [IT('prasasti', 540, 1700, 1.3), CAL(7, '683', 3.4, 1050, 1.0)], [], [T('KEDUKAN BUKIT', BROWN, .8, 660, 50)], ('PRASASTI', 'TAHUN 683')),
      scene(8, R('#fff0c6', '#d9382a'), [CAL(8, '17 JUNI', .3, 1150, 1.6), IT('plang', 540, 1780, 1.0, label='PALEMBANG', col=BROWN)], [], [T('HARI JADI KOTA', RED, 1.0, 660)], ('HARI JADI', 'PALEMBANG'), m='triumph'),
      scene(9, R('#e8f4ff', '#1f4a8a'), [IT('prasasti', 540, 1650, 1.0), SP(9, 240, 950, 1.0), SP(9, 850, 900, 1.8)], [], [T('SALAH SATU', NAVY, 2.0, 660), T('KOTA TERTUA', GOLD, 3.0, 770, 54)], ('KOTA', 'TERTUA!'), m='triumph'),
-     outro(10, ('SUKA', 'PEMPEK?'), [IT('lunpia', 540, 1750, .8)]),
+     outro(10, ('SUKA', 'PEMPEK?'), [IT('pempek', 540, 1750, 1.0)]),
     ]

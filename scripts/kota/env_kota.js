@@ -111,7 +111,17 @@ function daunProp(ctx, x, y, s, t) {
   for (let i = 0; i < 7; i++) { ctx.save(); ctx.translate(0, -255); ctx.rotate(-1.9 + i * .63 + Math.sin(t * 1.5 + i) * .04); ellipse(ctx, 0, -130, 38, 140); fillStroke(ctx, i % 2 ? '#3f8a3a' : '#5aa84a', 6); ctx.restore(); }
   ctx.restore();
 }
+function pempekProp(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ellipse(ctx, 0, 0, 290, 60); fillStroke(ctx, '#ffffff', 8);
+  for (let i = 0; i < 2; i++) { rrect(ctx, -230 + i * 30, -78 - i * 46, 220, 58, 29); fillStroke(ctx, '#f0d08a', 7); }
+  ellipse(ctx, 20, -48, 66, 50); fillStroke(ctx, '#e8c070', 7); circle(ctx, 20, -52, 18); ctx.fillStyle = '#f2b52a'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(110, -86); ctx.lineTo(250, -86); ctx.quadraticCurveTo(240, -6, 180, -6); ctx.quadraticCurveTo(120, -6, 110, -86); ctx.closePath(); fillStroke(ctx, '#d8e4f0', 7);
+  ellipse(ctx, 180, -86, 70, 18); fillStroke(ctx, '#3a1a10', 6);
+  ctx.restore();
+}
 const KOTA_ITEMS = {
+  pempek: (c, i, t, x, y, k) => pempekProp(c, x, y, (i.s || 1) * k, t),
   masjid: (c, i, t, x, y, k) => masjidProp(c, x, y, (i.s || 1) * k, t),
   prasasti: (c, i, t, x, y, k) => prasastiProp(c, x, y, (i.s || 1) * k, t),
   dulang: (c, i, t, x, y, k) => dulangProp(c, x, y, (i.s || 1) * k, t),
