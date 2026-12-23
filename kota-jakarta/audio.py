@@ -235,9 +235,9 @@ beat_thuds(11.523, 17.923, 84, .4)
 sec(18.023, 22.942, DMAJ, 112, 0.85, glock_on=True)
 place(music, strings((50, 57, 62, 66), 4.9190000000000005, .32), 18.023)
 sec(22.942, 37.044, DMAJ, 108, 0.75, glock_on=True)
-sec(37.044, 50.183, DMAJ, 112, 0.85, glock_on=True)
-place(music, strings((50, 57, 62, 66), 13.139000000000003, .32), 37.044)
-for m in (62, 66, 69, 74): place(music, glock(m + 12, 1.6, .3), 48.583000000000006)
+sec(37.044, 50.181999999999995, DMAJ, 112, 0.85, glock_on=True)
+place(music, strings((50, 57, 62, 66), 13.137999999999998, .32), 37.044)
+for m in (62, 66, 69, 74): place(music, glock(m + 12, 1.6, .3), 48.582)
 music = lp(music, 6000)
 
 # ---------------- VO + mix ----------------
