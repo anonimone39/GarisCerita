@@ -36,3 +36,4 @@ scripts/batik/log.txt
 /*/audio/
 scripts/kota/*.log
 scripts/kota/log_*.txt
+scripts/bajak/log.txt
