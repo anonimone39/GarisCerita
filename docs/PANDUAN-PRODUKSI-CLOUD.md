@@ -82,3 +82,5 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 | kota-medan, kota-makassar, kota-yogyakarta, kota-bogor, kota-palembang | scripts/kota (setup2.py, KOTA="..." redo.sh) | sekitar 51-55 s, asal nama kota |
 
 | bajak-laut | scripts/bajak/bajak_build.py | sekitar 101 s, cerita fiksi (tokoh bergerak: env_bajak.js) |
+
+| bajak-laut-2 | scripts/bajak/bajak2_build.py (spec2.py) | sekitar 94 s, cerita fiksi lanjutan |
