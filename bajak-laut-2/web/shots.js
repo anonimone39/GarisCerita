@@ -242,4 +242,3 @@ Object.assign(ITEM, BAJAK_ITEMS);
 // SHOTS.push (scene 13)
 // SHOTS.push (scene 14)
 // SHOTS.push (scene 15)
-// SHOTS.push (scene 16)
