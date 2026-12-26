@@ -23,7 +23,7 @@ function swordAt(ctx, hx, hy, ang, len, col) {
 }
 function fighter(ctx, x, y, s, t, o = {}) {
   const who = o.who || 'pirate', pose = o.pose || 'idle', face = o.face || 'calm', f = o.f || 1;
-  const C = { raka: ['#2a5ab8', '#24304a'], gondo: ['#a8261f', '#2a2020'], pirate: ['#e8e2d0', '#3a3a4a'], sailor: ['#f6f4ee', '#2f6a8a'] }[who];
+  const C = { raka: ['#2a5ab8', '#24304a'], gondo: ['#a8261f', '#2a2020'], pirate: ['#e8e2d0', '#3a3a4a'], badai: ['#3a2a5a', '#1c1c2a'], adik: ['#c8324a', '#4a2030'], sailor: ['#f6f4ee', '#2f6a8a'] }[who];
   const w = Math.sin(t * 9 + (o.ph || 0));
   let dy = Math.sin(t * 3 + (o.ph || 0)) * 3, rot = 0, sq = 1, armR = [95, -175], armL = [-90, -160], legL = -45, legR = 45, ang = -1.0;
   if (pose === 'sit') { dy = 70; sq = .9; legL = -90; legR = 100; armR = [70, -150]; armL = [-70, -150]; }
@@ -58,10 +58,14 @@ function fighter(ctx, x, y, s, t, o = {}) {
   if (who === 'gondo') { ctx.beginPath(); ctx.moveTo(-108, -388); ctx.quadraticCurveTo(0, -520, 108, -388); ctx.quadraticCurveTo(0, -420, -108, -388); fillStroke(ctx, '#1c1c24', 8); circle(ctx, 0, -440, 17); ctx.fillStyle = '#fff'; ctx.fill(); }
   if (who === 'pirate') { ctx.beginPath(); ctx.arc(0, -350, 80, Math.PI * 1.08, Math.PI * 1.92); ctx.closePath(); fillStroke(ctx, '#d8312b', 7); }
   if (who === 'raka') { ctx.beginPath(); ctx.arc(0, -350, 80, Math.PI * 1.12, Math.PI * 1.88); ctx.closePath(); fillStroke(ctx, o.cloak ? '#7a5230' : '#24304a', 7); }
+  if (who === 'badai') { ctx.beginPath(); ctx.moveTo(-80, -385); ctx.lineTo(-58, -470); ctx.lineTo(-20, -420); ctx.lineTo(8, -490); ctx.lineTo(34, -420); ctx.lineTo(72, -462); ctx.lineTo(80, -385); ctx.quadraticCurveTo(0, -410, -80, -385); fillStroke(ctx, '#2a2a3a', 7); }
+  if (who === 'adik') { ctx.beginPath(); ctx.arc(0, -350, 82, Math.PI * .95, Math.PI * 2.05); ctx.quadraticCurveTo(0, -395, -80, -338); fillStroke(ctx, '#1c1c24', 7); circle(ctx, 70, -415, 28); fillStroke(ctx, '#1c1c24', 6); ctx.beginPath(); ctx.moveTo(-58, -262); ctx.quadraticCurveTo(0, -215, 58, -262); ctx.lineTo(100 + w * 8, -120); ctx.lineTo(56, -150); ctx.quadraticCurveTo(50, -225, -58, -262); fillStroke(ctx, '#e0392f', 7); }
+  if (who === 'gondo' && o.belts) for (let i = 0; i < 3; i++) { rrect(ctx, -62, -176 + i * 30, 124, 20, 7); fillStroke(ctx, ['#f2c230', '#5a3a22', '#2f63c9'][i], 5); }
   if (who === 'sailor') { rrect(ctx, -54, -432, 108, 34, 14); fillStroke(ctx, '#2f6a8a', 7); }
-  const hold = o.sword !== false && (who === 'gondo' || who === 'pirate' || (who === 'raka' && o.sword));
+  const hold = o.sword !== false && (who === 'gondo' || who === 'pirate' || who === 'badai' || who === 'adik' || (who === 'raka' && o.sword));
   limb(34, -230, armR[0], armR[1]);
   if (hold && pose !== 'hold' && pose !== 'scared') swordAt(ctx, armR[0], armR[1], ang, who === 'raka' ? 190 : 150, who === 'raka' ? '#e8f0fa' : '#b8bec8');
+  if (who === 'badai' && o.sword !== false && pose !== 'scared') swordAt(ctx, armL[0], armL[1], Math.PI - ang + (pose === 'slash' ? Math.sin(t * 9) * .9 : 0), 165, '#d8c8f0');
   circle(ctx, armR[0], armR[1], 17); fillStroke(ctx, '#f8f6f0', 6); circle(ctx, armL[0], armL[1], 17); fillStroke(ctx, '#f8f6f0', 6);
   ctx.restore();
 }
@@ -89,7 +93,41 @@ function crates(ctx, x, y, s, t) {
 }
 function ropeProp(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(.5 * Math.sin(t * 3)); line(ctx, 0, 0, 0, 640 * s, 14, INK); line(ctx, 0, 0, 0, 640 * s, 7, '#d8b070'); ctx.restore(); }
 function flySword(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); swordAt(ctx, 0, 0, t * 13, 140, '#b8bec8'); ctx.restore(); }
+function barrel(ctx, x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y - 90 * s); ctx.rotate(o.roll ? t * 9 : 0); ctx.scale(s, s);
+  rrect(ctx, -75, -100, 150, 200, 46); fillStroke(ctx, '#a86a35', 8); for (const by of [-55, 45]) { rrect(ctx, -78, by, 156, 18, 6); fillStroke(ctx, '#4a4a54', 5); }
+  ctx.restore();
+}
+function pepperBox(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x + Math.sin(t * 26) * 4, y); ctx.scale(s, s);
+  rrect(ctx, -170, -190, 340, 190, 14); fillStroke(ctx, '#b07a3a', 9); text(ctx, 'MERICA', 0, -90, 62, '#fff', INK, 8, 'Poppins', 800);
+  for (let i = 0; i < 14; i++) { const k = (t * .9 + i / 14) % 1; circle(ctx, Math.sin(i * 7) * 200 * k, -210 - k * 280, 9 + (i % 3) * 4); ctx.fillStyle = 'rgba(60,45,35,' + (1 - k) + ')'; ctx.fill(); }
+  ctx.restore();
+}
+function lontong(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 8) * .08); ctx.scale(s, s);
+  ellipse(ctx, 0, 6, 150, 18); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill();
+  rrect(ctx, -110, -470, 220, 470, 110); fillStroke(ctx, '#e8dcc0', 9);
+  for (let i = 0; i < 4; i++) line(ctx, -108, -360 + i * 90, 108, -320 + i * 90, 14, '#8a6a3a');
+  for (const ex of [-34, 34]) { circle(ctx, ex, -405, 17); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); circle(ctx, ex, -405, 6); ctx.fillStyle = INK; ctx.fill(); }
+  ctx.restore();
+}
+function fallSail(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-230, -60); ctx.quadraticCurveTo(0, -190 + Math.sin(t * 9) * 26, 230, -60); ctx.quadraticCurveTo(150, 60, 190, 190); ctx.quadraticCurveTo(0, 120 + Math.sin(t * 7) * 26, -190, 190); ctx.quadraticCurveTo(-150, 60, -230, -60); fillStroke(ctx, '#e8dcc0', 9);
+  ctx.restore();
+}
+function rockIsle(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-300, 0); ctx.lineTo(-210, -200); ctx.lineTo(-90, -130); ctx.lineTo(10, -290); ctx.lineTo(120, -120); ctx.lineTo(220, -170); ctx.lineTo(300, 0); ctx.closePath(); fillStroke(ctx, '#3a3f55', 9);
+  ctx.restore();
+}
 const BAJAK_ITEMS = {
+  barrel: (c, i, t, x, y, k) => barrel(c, x, y, (i.s || 1) * k, t, { roll: i.roll }),
+  pepper: (c, i, t, x, y, k) => pepperBox(c, x, y, (i.s || 1) * k, t),
+  lontong: (c, i, t, x, y, k) => lontong(c, x, y, (i.s || 1) * k, t),
+  sail: (c, i, t, x, y, k) => fallSail(c, x, y, (i.s || 1) * k, t),
+  isle: (c, i, t, x, y, k) => rockIsle(c, x, y, (i.s || 1) * k, t),
   fig: (c, i, t, x, y, k) => fighter(c, x, y, (i.s || 1) * k, t, i),
   bship: (c, i, t, x, y, k) => blackShip(c, x, y, (i.s || 1) * k, t),
   boat: (c, i, t, x, y, k) => smallBoat(c, x, y, (i.s || 1) * k, t, { spin: i.spin }),
