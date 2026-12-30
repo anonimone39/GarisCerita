@@ -2,11 +2,15 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..'), D = path.join(ROOT, 'klip-3d-uji'), FPS = 30, DUR = 13.2;
 const files = { '/': [__dirname + '/index.html', 'text/html'], '/scene.js': [__dirname + '/scene.js', 'text/javascript'], '/three/three.module.js': [ROOT + '/kit/node_modules/three/build/three.module.js', 'text/javascript'], '/logo.png': [ROOT + '/petani-pepaya/web/logo.png', 'image/png'], '/words.json': [D + '/audio/edge_words.json', 'application/json'] };
+// amplop suara per frame (untuk gerak mulut)
+const pcm = require('child_process').execFileSync('ffmpeg', ['-v', 'error', '-i', D + '/audio/vo_edge.wav', '-f', 'f32le', '-ac', '1', '-ar', '6000', '-'], { maxBuffer: 1 << 26 });
+const ENV = []; for (let i = 0; i + 200 * 4 <= pcm.length; i += 200 * 4) { let s = 0; for (let j = 0; j < 200; j++) s += pcm.readFloatLE(i + j * 4) ** 2; ENV.push(+Math.min(1, Math.sqrt(s / 200) * 4).toFixed(3)); }
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('console', (m) => { if (m.type() === 'error') console.log('[err]', m.text()); }); p.on('pageerror', (e) => console.log('[err]', e.message));
-  await p.route('http://klip.local/**', (r) => { const f = files[new URL(r.request().url()).pathname]; f ? r.fulfill({ body: fs.readFileSync(f[0]), contentType: f[1] }) : r.fulfill({ status: 404, body: '' }); });
+  files['/three/addons/RoundedBoxGeometry.js'] = [ROOT + '/kit/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js', 'text/javascript'];
+  await p.route('http://klip.local/**', (r) => { if (r.request().url().endsWith('/env.json')) return r.fulfill({ body: JSON.stringify(ENV), contentType: 'application/json' }); const f = files[new URL(r.request().url()).pathname]; f ? r.fulfill({ body: fs.readFileSync(f[0]), contentType: f[1] }) : r.fulfill({ status: 404, body: '' }); });
   await p.goto('http://klip.local/'); await p.waitForFunction(() => window.ready, null, { timeout: 60000 });
   const shot = async (t, q) => { await p.evaluate((t) => window.renderFrame(t), t); return p.screenshot({ type: 'jpeg', quality: q }); };
   if (process.argv[2] === 'stills') { for (const t of process.argv[3].split(',')) fs.writeFileSync(path.join(process.argv[4], `k_${(+t).toFixed(1).padStart(4, '0')}.jpg`), await shot(+t, 90)); }
