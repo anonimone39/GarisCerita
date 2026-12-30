@@ -84,3 +84,9 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 | bajak-laut | scripts/bajak/bajak_build.py | sekitar 101 s, cerita fiksi (tokoh bergerak: env_bajak.js) |
 
 | bajak-laut-2 | scripts/bajak/bajak2_build.py (spec2.py) | sekitar 94 s, cerita fiksi lanjutan |
+
+| petani-pepaya | scripts/petani/petani_build.py | sekitar 97 s, fiksi; karakter Raka & Pak Hendra (docs/karakter, env_petani.js) |
+
+## Container baru: pasang ulang alat (minta izin pengguna dulu)
+- `cd kit && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install && python3 -m venv .venv && .venv/bin/pip install numpy scipy soundfile edge-tts pillow sherpa-onnx` (model suara besar tidak diperlukan).
+- `mkdir -p /root/reels/Upload` sebelum render, supaya make.sh membuat versi upload.
