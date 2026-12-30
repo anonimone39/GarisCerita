@@ -13,7 +13,7 @@ const grad = new THREE.DataTexture(new Uint8Array([110, 190, 255]), 3, 1, THREE.
 const mat = (c) => new THREE.MeshToonMaterial({ color: c, gradientMap: grad });
 const inkCache = {};
 const ink = (w) => inkCache[w] || (inkCache[w] = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: w } },
-  vertexShader: 'uniform float w; void main(){ vec3 n = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); mv.xyz += n*w; gl_Position = projectionMatrix*mv; }',
+  vertexShader: 'uniform float w; void main(){ vec4 p = vec4(position,1.0); vec3 nn = normal;\n#ifdef USE_INSTANCING\n p = instanceMatrix*p; nn = mat3(instanceMatrix)*nn;\n#endif\n vec3 n = normalize(normalMatrix*nn); vec4 mv = modelViewMatrix*p; mv.xyz += n*w; gl_Position = projectionMatrix*mv; }',
   fragmentShader: 'void main(){ gl_FragColor = vec4(0.09,0.09,0.11,1.0); }' }));
 function mesh(g, c, parent = scene, x = 0, y = 0, z = 0, line = 0) {
   const m = new THREE.Mesh(g, typeof c === 'string' ? mat(c) : c); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m);
