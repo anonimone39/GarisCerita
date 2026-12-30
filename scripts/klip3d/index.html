@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}canvas{display:block}
+#sub{position:absolute;left:0;width:1080px;top:1420px;text-align:center;font-size:76px;font-weight:800;color:#fff;-webkit-text-stroke:14px #17171b;paint-order:stroke fill}
+#card{position:absolute;left:140px;width:800px;top:250px;background:#10261ce8;border:5px solid #8cf07a;border-radius:28px;color:#fff;text-align:center;padding:22px 0}
+#card b{display:block;font-size:54px;color:#8cf07a}#card span{font-size:36px}
+#logo{position:absolute;left:30px;top:34px;width:172px}</style>
+<img id="logo" src="/logo.png"><div id="card"></div><div id="sub"></div>
+<script type="module">
+import { frame } from '/scene.js';
+const words = await (await fetch('/words.json')).json();
+const card = document.getElementById('card'), sub = document.getElementById('sub');
+window.renderFrame = (t) => {
+  frame(t);
+  // subtitle 1-2 kata
+  const chunks = []; let c = [];
+  words.forEach((w, i) => { c.push(w); if (c.length === 2 || !words[i + 1] || words[i + 1][2] !== w[2]) { chunks.push(c); c = []; } });
+  let cur = ''; chunks.forEach((ch, i) => { const s = ch[0][1], e = chunks[i + 1] ? chunks[i + 1][0][1] : s + 1.2; if (t >= s && t < e) cur = ch.map((w) => w[0]).join(' '); });
+  sub.textContent = cur;
+  const info = t < 4 ? ['CARA 1: CEK DATA', 'Sensor tanah terhubung ke HP'] : t >= 10.2 ? ['KITA LIHAT SAAT PANEN', 'Siapa yang benar?'] : null;
+  card.style.display = info ? 'block' : 'none'; if (info) card.innerHTML = '<b>' + info[0] + '</b><span>' + info[1] + '</span>';
+};
+window.ready = true;
+</script>
