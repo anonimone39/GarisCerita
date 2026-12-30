@@ -1,8 +1,8 @@
 // node render_cerita.js stills t1,t2 folder   |   node render_cerita.js part <frameAwal> <frameAkhir> keluaran.mp4
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');
 const ROOT = path.resolve(__dirname, '../..'), FPS = 30;
-const AUDIO = process.env.AUDIO || '/root/reels/Upload/petani-pepaya-upload.mp4';
-const files = { '/': [__dirname + '/cerita.html', 'text/html'], '/cerita_scene.js': [__dirname + '/cerita_scene.js', 'text/javascript'], '/words.js': [ROOT + '/petani-pepaya/web/words.js', 'text/javascript'], '/three/three.module.js': [ROOT + '/kit/node_modules/three/build/three.module.js', 'text/javascript'], '/three/addons/RoundedBoxGeometry.js': [ROOT + '/kit/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js', 'text/javascript'], '/logo.png': [ROOT + '/petani-pepaya/web/logo.png', 'image/png'] };
+const AUDIO = '/root/reels/kerja3d/vo.wav'; // suara saja, untuk gerak mulut
+const files = { '/': [__dirname + '/cerita.html', 'text/html'], '/cerita_scene.js': [__dirname + '/cerita_scene.js', 'text/javascript'], '/words.js': [__dirname + '/words3d.js', 'text/javascript'], '/three/three.module.js': [ROOT + '/kit/node_modules/three/build/three.module.js', 'text/javascript'], '/three/addons/RoundedBoxGeometry.js': [ROOT + '/kit/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js', 'text/javascript'], '/logo.png': [ROOT + '/petani-pepaya/web/logo.png', 'image/png'] };
 const pcm = cp.execFileSync('ffmpeg', ['-v', 'error', '-i', AUDIO, '-f', 'f32le', '-ac', '1', '-ar', '6000', '-'], { maxBuffer: 1 << 26 });
 const ENV = []; for (let i = 0; i + 800 <= pcm.length; i += 800) { let s = 0; for (let j = 0; j < 200; j++) s += pcm.readFloatLE(i + j * 4) ** 2; ENV.push(+Math.min(1, Math.sqrt(s / 200) * 4).toFixed(3)); }
 (async () => {
@@ -16,6 +16,7 @@ const ENV = []; for (let i = 0; i + 800 <= pcm.length; i += 800) { let s = 0; fo
   else {
     const [from, to, out] = [+process.argv[3], +process.argv[4], process.argv[5]];
     const ff = cp.spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = Math.max(0, from - 25); i < from; i++) await p.evaluate((t) => window.renderFrame(t), i / FPS); // pemanasan pegas
     for (let i = from; i < to; i++) { if (!ff.stdin.write(await shot(i / FPS, 92))) await new Promise((r) => ff.stdin.once('drain', r)); if ((i - from) % 150 === 0) console.log('frame', i); }
     ff.stdin.end(); await new Promise((r) => ff.on('close', r)); console.log('selesai', out);
   }

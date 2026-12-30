@@ -11,12 +11,12 @@
 <script src="/words.js"></script>
 <script type="module">
 window.ENV = await (await fetch('/env.json')).json();
-window.WORDS = WORDS;
+window.WORDS = WORDS; window.DUR = DURASI;
 const { frame } = await import('/cerita_scene.js');
 const { S, W } = window.CERITA;
 const card = document.getElementById('card'), sub = document.getElementById('sub'), big = document.getElementById('big'), btn = document.getElementById('subbtn');
 const KATA = [];
-for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1]; if (w.w === 'pe' && nx && nx.w.startsWith('ha')) { KATA.push({ ...w, w: 'pH' + nx.w.slice(2), e: nx.e }); i++; } else KATA.push(w); }
+for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1]; if (w.w.toLowerCase() === 'pe' && nx && nx.w.startsWith('ha')) { KATA.push({ ...w, w: 'pH' + nx.w.slice(2), e: nx.e }); i++; } else KATA.push(w); }
 const chunks = []; let c = [];
 KATA.forEach((w, i) => { c.push(w); if (c.length === 2 || !KATA[i + 1] || KATA[i + 1].line !== w.line) { chunks.push(c); c = []; } });
 window.renderFrame = (t) => {
@@ -44,7 +44,7 @@ window.renderFrame = (t) => {
   if (n === 12 && t > W(12, 'manis')) h = 'MANIS SEKALI!';
   if (n === 16) h = 'TIM PAK HENDRA\nATAU TIM RAKA?';
   big.textContent = h; big.style.fontSize = n === 16 ? '82px' : '96px';
-  btn.style.display = t > 92.2 ? 'block' : 'none'; btn.style.transform = 'scale(' + (1 + Math.sin(t * 7) * .03) + ')';
+  btn.style.display = t > DURASI - 4.3 ? 'block' : 'none'; btn.style.transform = 'scale(' + (1 + Math.sin(t * 7) * .03) + ')';
 };
 window.ready = true;
 </script>
