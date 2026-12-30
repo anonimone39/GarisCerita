@@ -11,9 +11,9 @@
 <script src="/words.js"></script>
 <script type="module">
 window.ENV = await (await fetch('/env.json')).json();
-window.WORDS = WORDS; window.DUR = DURASI;
+window.WORDS = WORDS; window.DUR = DURASI; window.URUT = URUT;
 const { frame } = await import('/cerita_scene.js');
-const { S, W } = window.CERITA;
+const { S, W, idPada } = window.CERITA;
 const card = document.getElementById('card'), sub = document.getElementById('sub'), big = document.getElementById('big');
 const KATA = [];
 for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1]; if (w.w.toLowerCase() === 'pe' && nx && nx.w.startsWith('ha')) { KATA.push({ ...w, w: 'pH' + nx.w.slice(2), e: nx.e }); i++; } else KATA.push(w); }
@@ -23,13 +23,14 @@ window.renderFrame = (t) => {
   frame(t);
   let cur = ''; chunks.forEach((ch, i) => { const s = ch[0].s, end = ch[ch.length - 1].e + .5, e = chunks[i + 1] ? Math.min(chunks[i + 1][0].s, end) : end; if (t >= s && t < e) cur = ch.map((w) => w.w.replace(/["“”]/g, '')).join(' '); });
   sub.textContent = cur;
-  let n = 1; while (n < 16 && t >= S[n + 1]) n++;
+  const n = idPada(t);
   const info = {
     4: ['CARA 1: CEK TANAH', 'pH dan kelembapan terbaca di HP'],
     5: ['CARA 2: BEDENGAN TINGGI', 'Akar pepaya tidak tergenang'],
     6: ['CARA 3: AIR TETES + KOMPOS', 'Secukupnya, sesuai kebutuhan'],
     7: ['CARA 4: KURANGI BUAH', t < W(7, 'agar') ? 'Yang terlalu rapat dipetik' : 'Sisanya tumbuh lebih besar'],
     9: ['KITA LIHAT SAAT PANEN', 'Siapa yang benar?'],
+    24: ['KENAPA BISA BEGITU?', t < W(24, 'kalau') ? 'Akar juga perlu udara' : 'Terendam lama: akar bisa membusuk'],
     13: ['PESANAN PANEN', 'Pembeli berdatangan'],
     15: ['SALING BELAJAR', 'Teknologi + cara cari pembeli'],
   }[n];
@@ -42,6 +43,9 @@ window.renderFrame = (t) => {
   if (n === 10) h = '3 BULAN\nKEMUDIAN...';
   if (n === 11 && t > W(11, 'hampir')) h = 'HAMPIR 2 KILO!';
   if (n === 12 && t > W(12, 'manis')) h = 'MANIS SEKALI!';
+  if (n === 21) h = 'HUJAN DERAS!';
+  if (n === 22 && t < W(22, 'aduh')) h = 'KEBUN TERGENANG';
+  if (n === 23) h = 'KEBUN RAKA\nAMAN';
   if (n === 16) h = 'TIM PAK HENDRA\nATAU TIM RAKA?';
   big.textContent = h; big.style.fontSize = n === 16 ? '82px' : '96px';
 };

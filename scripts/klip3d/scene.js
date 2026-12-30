@@ -72,24 +72,27 @@ function ik(S, T, a, b, pole) {
 function wajah(x, kind, f) {
   const R = kind === 'raka'; x.clearRect(0, 0, 1024, 1024); x.save(); x.scale(2, 2); x.lineCap = x.lineJoin = 'round';
   const ink2 = '#17171b', ex = 80, ey = 238;
+  if (f.marah) { x.fillStyle = 'rgba(235,80,70,.34)'; x.beginPath(); x.ellipse(256, 292, 215, 150, 0, 0, 7); x.fill(); }
   x.fillStyle = 'rgba(240,130,120,.30)'; for (const d of [-1, 1]) { x.beginPath(); x.ellipse(256 + d * 132, 306, 32, 19, 0, 0, 7); x.fill(); }
   for (const d of [-1, 1]) {
     const cx = 256 + d * ex;
     x.strokeStyle = ink2; x.lineWidth = 13;
     if (f.laugh) { x.beginPath(); x.arc(cx, ey + 14, 30, Math.PI * 1.12, Math.PI * 1.88); x.stroke(); }
     else { x.fillStyle = ink2; x.beginPath(); x.ellipse(cx + f.lx * 8, ey + f.ly * 6, 21, Math.max(3, 30 * (1 - f.blink)), 0, 0, 7); x.fill();
-      if (f.blink < .5) { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + f.lx * 8 + 7, ey - 10 + f.ly * 6, 7.5, 0, 7); x.fill(); } }
-    x.strokeStyle = R ? ink2 : '#8d8d8d'; x.lineWidth = R ? 12 : 17; x.beginPath(); const by = ey - 56 - f.brow * 14; x.moveTo(cx - 30, by + 8); x.quadraticCurveTo(cx, by - 12, cx + 30, by + 8 + (f.frown && d < 0 ? -6 : 0)); x.stroke();
+      if (f.sipit) { x.fillStyle = '#fdfaf2'; x.fillRect(cx - 34, ey - 40, 68, 36); x.strokeStyle = ink2; x.lineWidth = 9; x.beginPath(); x.moveTo(cx - 30, ey - 4); x.lineTo(cx + 30, ey - 4); x.stroke(); }
+      else if (f.blink < .5) { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + f.lx * 8 + 7, ey - 10 + f.ly * 6, 7.5, 0, 7); x.fill(); } }
+    x.strokeStyle = R ? ink2 : '#8d8d8d'; x.lineWidth = R ? 12 : 17; x.beginPath(); const by = ey - 56 - f.brow * 14; const dlm = f.marah ? 22 : f.sedih ? -20 : 0; x.moveTo(cx + 30 * d, by + 8 - dlm * .4); x.quadraticCurveTo(cx, by - (f.marah ? 0 : 12), cx - 30 * d, by + 8 + dlm); x.stroke();
   }
   const my = R ? 318 : 346, o = f.open;
   x.strokeStyle = ink2; x.lineWidth = 11;
-  if (o < .08) { x.beginPath(); x.moveTo(256 - 46, my); x.quadraticCurveTo(256, my + 36, 256 + 46, my); x.stroke(); }
+  if (o < .08) { const tr = f.sedih || f.marah; x.beginPath(); x.moveTo(256 - 46, my + (tr ? 20 : 0)); x.quadraticCurveTo(256, my + (tr ? -12 : 36), 256 + 46, my + (tr ? 20 : 0)); x.stroke(); }
   else {
     const hw = f.laugh ? 74 : 52, depth = 18 + o * (f.laugh ? 98 : 62);
     const path = () => { x.beginPath(); x.moveTo(256 - hw, my); x.quadraticCurveTo(256, my + 10, 256 + hw, my); x.bezierCurveTo(256 + hw * .8, my + depth, 256 - hw * .8, my + depth, 256 - hw, my); x.closePath(); };
     path(); x.fillStyle = '#4a1515'; x.fill(); x.save(); x.clip(); x.fillStyle = '#fff'; x.fillRect(256 - hw, my - 6, hw * 2, 18); x.fillStyle = '#e8737a'; x.beginPath(); x.ellipse(256, my + depth * .82, hw * .55, depth * .3, 0, 0, 7); x.fill(); x.restore(); path(); x.stroke();
   }
   if (!R) { x.fillStyle = '#dcdcdc'; x.strokeStyle = ink2; x.lineWidth = 7; x.beginPath(); x.moveTo(256, 312); x.bezierCurveTo(296, 290, 340, 306, 364, 338); x.bezierCurveTo(330, 352, 290, 348, 256, 334); x.bezierCurveTo(222, 348, 182, 352, 148, 338); x.bezierCurveTo(172, 306, 216, 290, 256, 312); x.fill(); x.stroke(); }
+  if (f.keringat) { x.fillStyle = '#8fd3ff'; x.strokeStyle = ink2; x.lineWidth = 6; x.beginPath(); x.moveTo(388, 150); x.quadraticCurveTo(424, 205, 390, 222); x.quadraticCurveTo(356, 205, 388, 150); x.fill(); x.stroke(); }
   x.restore();
 }
 function tokoh(kind) {
@@ -147,10 +150,11 @@ function tokoh(kind) {
     return a;
   });
   const legs = [-1, 1].map((d) => {
-    const r = R ? .066 : .125, l = { d, up: segment(g, r, legM), lo: segment(g, r * .92, legM), kj: mesh(sph(r, 20), legM, g, 0, 0, 0, LW), boot: grp(g) };
+    const r = R ? .062 : .1, l = { d, up: segment(g, r, legM), lo: segment(g, r * .92, legM), kj: mesh(sph(r, 20), legM, g, 0, 0, 0, LW), boot: grp(g) };
     mesh(lathe(smooth([[.001, .06], [.135, .08], [.13, .2], [.15, .42], [.158, .45], [.11, .47], [.001, .47]])), bootM, l.boot, 0, 0, 0, LW);
     const toe = mesh(cap3(.13, .13), bootM, l.boot, 0, .14, .09, LW); toe.rotation.x = Math.PI / 2; toe.scale.set(1.05, 1, .8);
     mesh(rbox(.3, .07, .45, .033), R ? '#cfccc0' : '#8a6d45', l.boot, 0, .045, .07, .012);
+    l.boot.scale.set(.86, .9, .86);
     return l;
   });
   let faceKey = '';
@@ -171,7 +175,7 @@ function tokoh(kind) {
       const [K, F] = ik(S, T, .37, .37, V(l.d * .15, 0, 1));
       setSeg(l.up, S, K); setSeg(l.lo, K, F); l.kj.position.copy(K); l.boot.position.set(F.x, F.y - .42, F.z); l.boot.rotation.set(f.rx || 0, l.d * .12, 0);
     });
-    const fc = p.face, key = [fc.laugh, fc.open.toFixed(2), fc.blink.toFixed(2), fc.lx.toFixed(1), fc.ly.toFixed(1), fc.brow.toFixed(1), fc.frown].join();
+    const fc = p.face, key = [fc.laugh, fc.open.toFixed(2), fc.blink.toFixed(2), fc.lx.toFixed(1), fc.ly.toFixed(1), fc.brow.toFixed(1), fc.frown, fc.marah, fc.sedih, fc.sipit, fc.keringat].join();
     if (key !== faceKey) { faceKey = key; wajah(face.x, kind, fc); face.t.needsUpdate = true; }
   };
   return { g, pose, arms };

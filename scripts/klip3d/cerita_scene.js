@@ -29,10 +29,10 @@ mesh(box(80, 1, 80), '#6fae46', scene, 0, -.5, 0);
 for (const bx of [-3.4, 0, 3.4]) { mesh(box(2.2, .34, 7), '#8a5a30', scene, bx, .1, -3, .04); mesh(box(.5, .06, 7), '#4ab0e0', scene, bx + 1.55, .03, -3); }
 for (let i = 0; i < 260; i++) { const x = rnd() * 24 - 12, z = rnd() * 16 - 4; const b = mesh(new THREE.ConeGeometry(.05, .22 + rnd() * .15, 5), '#579a34', scene, x, .1, z); b.rotation.z = rnd() - .5; }
 for (let i = 0; i < 9; i++) mesh(cyl(.45, .45, .06, 8), '#c9c9c2', scene, -.3 + Math.sin(i * 1.3) * .35, .03, 1.2 + i * 1.05, .03);
-const BUAH = [];
+const BUAH = [], DAUN = [];
 function pepaya(x, z, ripe, s = 1) {
   const g = grp(scene, x, 0, z); g.scale.setScalar(s); mesh(cyl(.12, .18, 2.8), '#b79a6a', g, 0, 1.4, 0, .03);
-  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, arm = grp(g, 0, 2.8, 0); arm.rotation.y = a; const st = mesh(cyl(.03, .03, 1.1, 6), '#4a7a2a', arm, .5, .18, 0); st.rotation.z = -1.25; const lf = mesh(sph(.42, 12), '#4f9a38', arm, 1.05, .34, 0, .03); lf.scale.set(1.3, .22, .85); }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, arm = grp(g, 0, 2.8, 0); arm.rotation.y = a; const st = mesh(cyl(.03, .03, 1.1, 6), '#4a7a2a', arm, .5, .18, 0); st.rotation.z = -1.25; const lf = mesh(sph(.42, 12), mat('#4f9a38'), arm, 1.05, .34, 0, .03); DAUN.push({ lf, x }); lf.scale.set(1.3, .22, .85); }
   for (let i = 0; i < 7; i++) { const a = i * 2.4; const f = mesh(sph(.19, 16), mat(ripe ? '#f59a22' : '#7ab642'), g, Math.cos(a) * .25, 2.55 - i * .15, Math.sin(a) * .25, .025); f.scale.y = 1.45; BUAH.push({ f, i, x, z }); }
 }
 for (const x of [-3.4, 0, 3.4]) for (const z of [-5.4, -3, -.8]) if (!(x === 0 && z > -1)) pepaya(x, z, z < -4, .95 + rnd() * .2);
@@ -73,24 +73,27 @@ function ik(S, T, a, b, pole) {
 function wajah(x, kind, f) {
   const R = kind === 'raka'; x.clearRect(0, 0, 1024, 1024); x.save(); x.scale(2, 2); x.lineCap = x.lineJoin = 'round';
   const ink2 = '#17171b', ex = 80, ey = 238;
+  if (f.marah) { x.fillStyle = 'rgba(235,80,70,.34)'; x.beginPath(); x.ellipse(256, 292, 215, 150, 0, 0, 7); x.fill(); }
   x.fillStyle = 'rgba(240,130,120,.30)'; for (const d of [-1, 1]) { x.beginPath(); x.ellipse(256 + d * 132, 306, 32, 19, 0, 0, 7); x.fill(); }
   for (const d of [-1, 1]) {
     const cx = 256 + d * ex;
     x.strokeStyle = ink2; x.lineWidth = 13;
     if (f.laugh) { x.beginPath(); x.arc(cx, ey + 14, 30, Math.PI * 1.12, Math.PI * 1.88); x.stroke(); }
     else { x.fillStyle = ink2; x.beginPath(); x.ellipse(cx + f.lx * 8, ey + f.ly * 6, 21, Math.max(3, 30 * (1 - f.blink)), 0, 0, 7); x.fill();
-      if (f.blink < .5) { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + f.lx * 8 + 7, ey - 10 + f.ly * 6, 7.5, 0, 7); x.fill(); } }
-    x.strokeStyle = R ? ink2 : '#8d8d8d'; x.lineWidth = R ? 12 : 17; x.beginPath(); const by = ey - 56 - f.brow * 14; x.moveTo(cx - 30, by + 8); x.quadraticCurveTo(cx, by - 12, cx + 30, by + 8 + (f.frown && d < 0 ? -6 : 0)); x.stroke();
+      if (f.sipit) { x.fillStyle = '#fdfaf2'; x.fillRect(cx - 34, ey - 40, 68, 36); x.strokeStyle = ink2; x.lineWidth = 9; x.beginPath(); x.moveTo(cx - 30, ey - 4); x.lineTo(cx + 30, ey - 4); x.stroke(); }
+      else if (f.blink < .5) { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + f.lx * 8 + 7, ey - 10 + f.ly * 6, 7.5, 0, 7); x.fill(); } }
+    x.strokeStyle = R ? ink2 : '#8d8d8d'; x.lineWidth = R ? 12 : 17; x.beginPath(); const by = ey - 56 - f.brow * 14; const dlm = f.marah ? 22 : f.sedih ? -20 : 0; x.moveTo(cx + 30 * d, by + 8 - dlm * .4); x.quadraticCurveTo(cx, by - (f.marah ? 0 : 12), cx - 30 * d, by + 8 + dlm); x.stroke();
   }
   const my = R ? 318 : 346, o = f.open;
   x.strokeStyle = ink2; x.lineWidth = 11;
-  if (o < .08) { x.beginPath(); x.moveTo(256 - 46, my); x.quadraticCurveTo(256, my + 36, 256 + 46, my); x.stroke(); }
+  if (o < .08) { const tr = f.sedih || f.marah; x.beginPath(); x.moveTo(256 - 46, my + (tr ? 20 : 0)); x.quadraticCurveTo(256, my + (tr ? -12 : 36), 256 + 46, my + (tr ? 20 : 0)); x.stroke(); }
   else {
     const hw = f.laugh ? 74 : 52, depth = 18 + o * (f.laugh ? 98 : 62);
     const path = () => { x.beginPath(); x.moveTo(256 - hw, my); x.quadraticCurveTo(256, my + 10, 256 + hw, my); x.bezierCurveTo(256 + hw * .8, my + depth, 256 - hw * .8, my + depth, 256 - hw, my); x.closePath(); };
     path(); x.fillStyle = '#4a1515'; x.fill(); x.save(); x.clip(); x.fillStyle = '#fff'; x.fillRect(256 - hw, my - 6, hw * 2, 18); x.fillStyle = '#e8737a'; x.beginPath(); x.ellipse(256, my + depth * .82, hw * .55, depth * .3, 0, 0, 7); x.fill(); x.restore(); path(); x.stroke();
   }
   if (!R) { x.fillStyle = '#dcdcdc'; x.strokeStyle = ink2; x.lineWidth = 7; x.beginPath(); x.moveTo(256, 312); x.bezierCurveTo(296, 290, 340, 306, 364, 338); x.bezierCurveTo(330, 352, 290, 348, 256, 334); x.bezierCurveTo(222, 348, 182, 352, 148, 338); x.bezierCurveTo(172, 306, 216, 290, 256, 312); x.fill(); x.stroke(); }
+  if (f.keringat) { x.fillStyle = '#8fd3ff'; x.strokeStyle = ink2; x.lineWidth = 6; x.beginPath(); x.moveTo(388, 150); x.quadraticCurveTo(424, 205, 390, 222); x.quadraticCurveTo(356, 205, 388, 150); x.fill(); x.stroke(); }
   x.restore();
 }
 function tokoh(kind) {
@@ -149,10 +152,11 @@ function tokoh(kind) {
     return a;
   });
   const legs = [-1, 1].map((d) => {
-    const r = R ? .066 : .125, l = { d, up: segment(g, r, legM), lo: segment(g, r * .92, legM), kj: mesh(sph(r, 20), legM, g, 0, 0, 0, LW), boot: grp(g) };
+    const r = R ? .062 : .1, l = { d, up: segment(g, r, legM), lo: segment(g, r * .92, legM), kj: mesh(sph(r, 20), legM, g, 0, 0, 0, LW), boot: grp(g) };
     mesh(lathe(smooth([[.001, .06], [.135, .08], [.13, .2], [.15, .42], [.158, .45], [.11, .47], [.001, .47]])), bootM, l.boot, 0, 0, 0, LW);
     const toe = mesh(cap3(.13, .13), bootM, l.boot, 0, .14, .09, LW); toe.rotation.x = Math.PI / 2; toe.scale.set(1.05, 1, .8);
     mesh(rbox(.3, .07, .45, .033), R ? '#cfccc0' : '#8a6d45', l.boot, 0, .045, .07, .012);
+    l.boot.scale.set(.86, .9, .86);
     return l;
   });
   let faceKey = '';
@@ -173,7 +177,7 @@ function tokoh(kind) {
       const [K, F] = ik(S, T, .37, .37, V(l.d * .15, 0, 1));
       setSeg(l.up, S, K); setSeg(l.lo, K, F); l.kj.position.copy(K); l.boot.position.set(F.x, F.y - .42, F.z); l.boot.rotation.set(f.rx || 0, l.d * .12, 0);
     });
-    const fc = p.face, key = [fc.laugh, fc.open.toFixed(2), fc.blink.toFixed(2), fc.lx.toFixed(1), fc.ly.toFixed(1), fc.brow.toFixed(1), fc.frown].join();
+    const fc = p.face, key = [fc.laugh, fc.open.toFixed(2), fc.blink.toFixed(2), fc.lx.toFixed(1), fc.ly.toFixed(1), fc.brow.toFixed(1), fc.frown, fc.marah, fc.sedih, fc.sipit, fc.keringat].join();
     if (key !== faceKey) { faceKey = key; wajah(face.x, kind, fc); face.t.needsUpdate = true; }
   };
   return { g, pose, arms, head, topi: topiH || new THREE.Group() };
@@ -198,8 +202,10 @@ const riak = mesh(new THREE.TorusGeometry(.18, .012, 8, 40), new THREE.MeshBasic
 const kedip = (t, off) => { const k = (t + off) % 3.1; return k < .16 ? Math.sin(k / .16 * Math.PI) : 0; };
 const WORDS = window.WORDS, S = [], E = [];
 for (const w of WORDS) { if (S[w.line + 1] === undefined) S[w.line + 1] = w.s; E[w.line + 1] = w.e; }
-const DUR = window.DUR; S[17] = DUR;
-const kata = (line, prefix) => { const w = WORDS.find((q) => q.line === line - 1 && q.w.toLowerCase().startsWith(prefix)); return w ? w.s : S[line]; };
+const DUR = window.DUR, URUT = window.URUT;
+const sesudah = {}; URUT.forEach((id, i) => (sesudah[id] = i + 1 < URUT.length ? S[URUT[i + 1]] : DUR));
+const idPada = (t) => { let c = URUT[0]; for (const id of URUT) if (t >= S[id]) c = id; return c; };
+const kata = (line, prefix, ke = 0) => { const w = WORDS.filter((q) => q.line === line - 1 && q.w.toLowerCase().startsWith(prefix)); return w.length ? w[Math.min(ke, w.length - 1)].s : S[line]; };
 const env = (t) => window.ENV ? clamp((window.ENV[Math.round(t * 30)] || 0) * 1.5) : 0;
 const talking = (t, a, b) => t >= a && t <= b && WORDS.some((w) => t >= w.s - .03 && t <= w.e + .03);
 const bicaraSiapa = (t) => { const w = WORDS.find((q) => t >= q.s - .04 && t <= q.e + .04 && q.who !== 'n'); return w ? w.who : ''; };
@@ -251,6 +257,59 @@ const SUASANA = { siang: ['#9fd6f5', '#bfe4f7', '#fff0d0', 2.0, 1.5], sore: ['#f
 const hemi = scene.children.find((o) => o.isHemisphereLight);
 function langit(a, b = a, k = 0) { const A = SUASANA[a], B = SUASANA[b]; const c = (i) => new THREE.Color(A[i]).lerp(new THREE.Color(B[i]), k); scene.background = c(0); scene.fog.color = c(1); sun.color = c(2); sun.intensity = mix(A[3], B[3], k); hemi.intensity = mix(A[4], B[4], k); }
 
+// ---------- hujan, genangan, potongan tanah, cangkul, kamera ----------
+SUASANA.mendung = ['#8d99a6', '#9aa6b0', '#cfd8e0', 1.1, 1.25];
+const hujan = new THREE.InstancedMesh(new THREE.BoxGeometry(.022, .55, .022), new THREE.MeshBasicMaterial({ color: '#e4f1ff', transparent: true, opacity: .75 }), 900); hujan.frustumCulled = false; scene.add(hujan);
+const tetesH = new THREE.Object3D();
+function jatuhHujan(t) { for (let i = 0; i < 900; i++) { tetesH.position.set(((i * 7.31) % 18) - 9, 9 - ((t * 13 + i * .29) % 9), ((i * 3.77) % 18) - 6); tetesH.rotation.z = -.12; tetesH.updateMatrix(); hujan.setMatrixAt(i, tetesH.matrix); } hujan.instanceMatrix.needsUpdate = true; }
+const genang = [[3.4, -.4, 1.6], [3.0, 1.2, 1.1], [4.3, -2.4, 1.5], [2.3, -1.8, .9], [3.6, -4.4, 1.3]].map(([x, z, r]) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 40), new THREE.MeshBasicMaterial({ color: '#8d8a78', transparent: true, opacity: .88 })); m.rotation.x = -Math.PI / 2; m.position.set(x, .29, z); m.scale.set(1, .75, 1); scene.add(m); return m; });
+function daunHendra(k) { const c = new THREE.Color('#4f9a38').lerp(new THREE.Color('#c9b23a'), k); for (const d of DAUN) if (d.x > 1) { d.lf.material.color.copy(c); d.lf.rotation.z = -.45 * k; } }
+const cangkul = [raka, hendra].map((c) => { const g = grp(c.g, 0, 0, 0); const p = mesh(cyl(.035, .035, 1.5, 10), '#9a6a35', g, 0, 0, 0, .012); p.rotation.x = .9; mesh(rbox(.34, .06, .22, .02), '#6c7078', g, 0, -.47, .62, .012); g.position.set(c === raka ? .2 : -.2, 1.45, .55); return g; });
+const potongan = grp(scene, 0, 0, 14);
+function akar(x) { const g = grp(potongan, x, 0, 0); mesh(cyl(.11, .15, 1.7), '#b79a6a', g, 0, 2.45, 0, .025); for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const lf = mesh(sph(.34, 12), mat('#4f9a38'), g, Math.cos(a) * .52, 3.35 + Math.sin(i) * .08, Math.sin(a) * .3, .025); lf.scale.set(1.2, .28, .8); }
+  const m = mat('#f6ecd0'); for (let i = 0; i < 9; i++) { const sx = (i - 4) * .2; const kurva = new THREE.QuadraticBezierCurve3(V(0, 1.62, .12), V(sx * .6, 1.15, .14), V(sx * 1.25, .35 + (i % 3) * .16, .16)); mesh(new THREE.TubeGeometry(kurva, 14, .03 - Math.abs(i - 4) * .002, 8), m, g); } return { g, m }; }
+for (const x of [-1.15, 1.15]) { mesh(box(2.05, 1.65, .12), '#8a5a30', potongan, x, .83, -.05, .02); mesh(box(2.05, .12, .5), '#5e8a38', potongan, x, 1.7, -.05, .015); }
+const akarBusuk = akar(-1.15); akar(1.15);
+const airRendam = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1, .1), new THREE.MeshBasicMaterial({ color: '#4aa8e0', transparent: true, opacity: .45, depthWrite: false })); airRendam.position.set(-1.15, .5, .25); potongan.add(airRendam);
+const udara = Array.from({ length: 26 }, (_, i) => mesh(sph(.05, 12), new THREE.MeshBasicMaterial({ color: '#d8f6ff' }), potongan, .3 + (i * .197) % 1.7, .2 + (i * .31) % 1.3, .22));
+const label = (teks, warna, x) => { const t = canvasTex(512, 128, (c) => { c.fillStyle = warna; c.fillRect(0, 0, 512, 128); c.strokeStyle = '#17171b'; c.lineWidth = 14; c.strokeRect(0, 0, 512, 128); c.fillStyle = '#fff'; c.font = 'bold 62px sans-serif'; c.textAlign = 'center'; c.fillText(teks, 256, 86); }).t; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, .45), new THREE.MeshBasicMaterial({ map: t })); m.position.set(x, .2, .42); potongan.add(m); };
+label('TERENDAM', '#c0392b', -1.15); label('BEDENGAN', '#2f8f4a', 1.15);
+function aturPotongan(u, d) { const k = ease(u / (d * .65)); airRendam.scale.y = mix(.2, 1.6, k); airRendam.position.y = airRendam.scale.y / 2; akarBusuk.m.color.set('#f6ecd0').lerp(new THREE.Color('#5a3418'), ease((u - d * .45) / (d * .4))); udara.forEach((o, i) => (o.position.y = .2 + (i * .31 + u * .25) % 1.3)); }
+
+const DEG = Math.PI / 180;
+function sorotTokoh(c, jenis, k) {
+  const p = c.g.position, ry = c.g.rotation.y;
+  const J = { wajah: [[5.2, 14, 2.55], [4.2, -8, 2.6], 2.35], dekat: [[7.6, -28, 2.7], [6.4, 8, 2.6], 2.05], badan: [[9.8, 26, 3.2], [8.2, -10, 2.8], 1.75], rendah: [[7.0, -20, .9], [6.0, 16, 1.2], 2.0], tinggi: [[10.5, 30, 6.2], [8.6, -12, 4.6], 1.5] }[jenis];
+  const e = ease(k), dist = mix(J[0][0], J[1][0], e), ang = ry * .55 + mix(J[0][1], J[1][1], e) * DEG, y = mix(J[0][2], J[1][2], e);
+  cam.position.set(p.x + Math.sin(ang) * dist, y, p.z + Math.cos(ang) * dist); cam.lookAt(p.x, J[2], p.z);
+}
+const UDARA = [[[9, 11, 13], [0, 1, -2]], [[-7, 8, 12], [-.5, 1.2, -1.5]]];
+const RENCANA = {
+  1: ['dua', 'udara'], 2: ['rendah:h', 'wajah:h'], 3: ['udara', 'badan:r', 'wajah:r'], 4: ['asli', 'dekat:r'], 5: ['tinggi:r', 'asli'], 6: ['asli', 'udara'], 7: ['asli'], 8: ['dua', 'wajah:h', 'dekat:h', 'wajah:r'], 9: ['dekat:r', 'wajah:h'],
+  21: ['udaraHujan', 'rendah:h'], 22: ['genang', 'badan:h', 'wajah:h'], 23: ['tinggi:r', 'wajah:r'], 24: ['potong1', 'potong2', 'potong3'], 25: ['badan:h', 'wajah:h', 'dekat:r'], 10: ['udara', 'asli'], 11: ['wajah:r', 'asli'], 26: ['wajah:h', 'dekat:r'], 12: ['dekat:h', 'wajah:h'], 13: ['udaraPasar', 'asli'], 14: ['asli', 'wajah:h'], 15: ['asli', 'dekat:r'], 27: ['wajah:h', 'wajah:r', 'dua'], 28: ['rendah:h', 'udara'], 16: ['dua', 'udara'],
+};
+function sorot(t, n, a, d) {
+  const daftar = RENCANA[n]; if (!daftar) return;
+  let tepi = daftar.map((_, i) => a + d * i / daftar.length);
+  if (n === 8) tepi = [a, kata(8, 'menanam'), kata(8, 'buahmu'), a + d - 1.3];
+  if (n === 25) tepi = [a, kata(25, 'raka'), kata(25, 'tentu')];
+  if (n === 11) tepi = [a, kata(11, 'satu')];
+  if (n === 26) tepi = [a, kata(26, 'dirawat')];
+  if (n === 27) tepi = [a, kata(27, 'saya', 2), a + d - 2.2];
+  if (n === 1) tepi = [a, kata(1, 'tiga')];
+  let i = 0; while (i + 1 < daftar.length && t >= tepi[i + 1]) i++;
+  const mulai = tepi[i], akhir = i + 1 < daftar.length ? tepi[i + 1] : a + d, k = clamp((t - mulai) / Math.max(.1, akhir - mulai)), [jenis, who] = daftar[i].split(':');
+  if (who) sorotTokoh(who === 'r' ? raka : hendra, jenis, k);
+  else if (jenis === 'dua') shot([[3.2, 3.6, 12.2], [0, 1.8, 1.3]], [[-1.6, 2.8, 10], [0, 1.9, 1.4]], k);
+  else if (jenis === 'udara') shot(UDARA[n % 2], [[n % 2 ? -3 : 3.5, 6, 12.5], [0, 1.4, 0]], k);
+  else if (jenis === 'udaraHujan') shot([[8, 9, 14], [0, 1.5, -1]], [[3, 4.6, 12], [0, 1.8, 1]], k);
+  else if (jenis === 'udaraPasar') shot([[-7, 8, 13], [0, 1, 2]], [[-1.5, 4, 12], [0, 1.4, 2]], k);
+  else if (jenis === 'genang') shot([[7.5, 5.5, 8.5], [3.3, .6, -1]], [[5.6, 2.6, 6.8], [3.3, 1.2, -.6]], k);
+  else if (jenis === 'potong1') shot([[-.2, 2.6, 24.5], [0, 1.5, 14]], [[-.4, 2.1, 22.5], [-.2, 1.4, 14]], k);
+  else if (jenis === 'potong2') shot([[-1.6, 1.4, 19.6], [-1.15, 1.1, 14]], [[-1.0, 1.2, 18.6], [-1.15, 1.0, 14]], k);
+  else if (jenis === 'potong3') shot([[1.1, 1.5, 19.6], [1.15, 1.2, 14]], [[.2, 2.6, 24], [0, 1.5, 14]], k);
+}
+
 // ---------- gerak dasar ----------
 const HANDS = () => [V(-.5, 1.12, .08), V(.5, 1.12, .08)];
 const FEET = () => [{ x: -.17, y: 0, z: 0 }, { x: .17, y: 0, z: 0 }];
@@ -271,8 +330,8 @@ const K = {
 const semuaProp = [karung, drone, pipa, timbang, irisan, ...petiAll, ...beli];
 
 export function frame(t) {
-  let n = 1; while (n < 16 && t >= S[n + 1]) n++;
-  const a = S[n], d = S[n + 1] - a, k = clamp((t - a) / d), u = t - a;
+  const n = idPada(t);
+  const a = S[n], d = sesudah[n] - a, k = clamp((t - a) / d), u = t - a;
   clouds.forEach((c, i) => (c.position.x = -16 + i * 10 + (t * .15) % 20));
   rings.forEach((r, i) => { const q = (t * .9 + i / 3) % 1; r.scale.setScalar(.6 + q * 1.3); r.material.opacity = 1 - q; });
   semuaProp.forEach((o) => (o.visible = false));
@@ -283,7 +342,35 @@ export function frame(t) {
   const R = dasar(t, .4), H = dasar(t, 1.9);
   let pegangHP = false, pegangGembor = false;
 
-  if (n === 1) {
+  hujan.visible = false; genang.forEach((g) => (g.visible = false)); potongan.visible = false; cangkul.forEach((c) => (c.visible = false)); daunHendra(0);
+  if (n === 21) {
+    langit('mendung'); hujan.visible = true; taruh(raka, -1.0, 1.3, .1); taruh(hendra, 1.2, 1.5, -.3);
+    R.hands = [V(-.6, 1.5, .3), V(.25, 2.9, .3)]; H.hands = [V(-.25, 2.9, .3), V(.6, 1.5, .3)]; R.face.open = .3; R.face.brow = .7; H.face.open = .35; H.face.brow = .8; R.hx = -.2; H.hx = -.2;
+  } else if (n === 22) {
+    langit('mendung'); hujan.visible = u < 2.2; genang.forEach((g) => (g.visible = true)); daunHendra(ease(u / 3));
+    taruh(hendra, 3.0, 1.3, -.25); H.hands = [V(-.35, 2.62, .42), V(.35, 2.62, .42)]; H.face.sedih = true; H.face.keringat = true; H.hx = .12; H.tilt = .1; H.face.open = .25; H.hz = Math.sin(t * 2.4) * .08;
+  } else if (n === 23) {
+    langit('mendung', 'siang', ease(u / d)); genang.forEach((g) => (g.visible = true)); daunHendra(1); taruh(raka, -1.0, 1.25, .2);
+    R.hands = [V(-.8, 1.2, .45), V(.5, 1.55, .5)]; R.face.open = .35; R.face.brow = .6; R.tilt = .08; pegangHP = true;
+  } else if (n === 24) {
+    langit('mendung'); potongan.visible = true; aturPotongan(u, d);
+  } else if (n === 25) {
+    const datang = ease(u / 2.2), siap = kata(25, 'tentu'); daunHendra(1); genang.forEach((g) => (g.visible = true));
+    taruh(raka, -.9, 1.35, .75); taruh(hendra, mix(3.6, .9, datang), 1.5, mix(-1.45, -.7, datang));
+    if (datang < 1) jalanKaki(H, (3.6 - hendra.g.position.x) * Math.PI / .5, 1 - ease((u - 1.7) / .5));
+    H.face.sedih = t < siap; H.hx = t < siap ? .16 : 0; H.face.keringat = t < siap; R.face.brow = .5;
+    if (t >= siap) { H.face.brow = .6; cangkul[0].visible = cangkul[1].visible = true; R.hands = [V(.05, 1.35, .6), V(.4, 1.75, .5)]; H.hands = [V(-.4, 1.75, .5), V(-.05, 1.35, .6)]; }
+  } else if (n === 26) {
+    kebun('matang'); taruh(hendra, .6, 1.5, -.55); taruh(raka, -1.0, 1.35, .5); const jawab = kata(26, 'dirawat');
+    if (t < jawab) { H.face.open = .7; H.face.brow = 1; H.hands = [V(-.95, 2.15, .4), V(.6, 2.0, .35)]; R.face.open = .2; }
+    else { R.hands = [V(-.5, 1.2, .2), V(.85, 2.15, .4)]; H.face.brow = .7; H.hands = [V(-.4, 1.4, .45), V(.15, 2.1, .6)]; }
+  } else if (n === 27) {
+    kebun('matang'); langit('sore'); taruh(raka, -.95, 1.4, .6); taruh(hendra, .9, 1.5, -.6); petiAll[0].visible = petiAll[2].visible = true; petiAll[0].position.set(-2.6, 0, 2.2); petiAll[2].position.set(2.6, 0, 2.2);
+    H.hands = [V(-.5, 1.2, .2), V(.15, 1.6, .55)]; H.face.brow = .5; R.hands = [V(-.55, 1.2, .2), V(.35, 1.65, .55)]; R.face.brow = .4; H.hx = t < kata(27, 'saya', 2) ? .1 : 0;
+  } else if (n === 28) {
+    kebun('matang'); langit('sore'); taruh(raka, -.8, 1.3, .2); taruh(hendra, .85, 1.3, -.2);
+    R.hands = [V(-.5, 1.2, .15), V(.55, 1.65, .5)]; H.hands = [V(-.55, 1.65, .5), V(.5, 1.2, .15)];
+  } else if (n === 1) {
     const b = kata(1, 'tiga');
     if (t < b) { taruh(raka, -.95, 1.3, .12); taruh(hendra, 1.15, 1.55, -.4); pegangHP = true; R.hands[1] = V(.36, 1.72, .56); R.face.open = .2;
       tertawa(H, t, ease(u / .35)); H.hands = [V(-1.02, 1.85, .48), V(.16, 1.33, .45)]; H.hy = -.4; shot(K.dua, K.dua2, u / (b - a)); }
@@ -329,14 +416,14 @@ export function frame(t) {
   } else if (n === 8) {
     taruh(raka, -.95, 1.3, .55); taruh(hendra, 1.15, 1.55, -.4); pegangHP = true; R.hands[1] = V(.36, 1.6, .5); R.face.brow = -.1; R.face.lx = .9; R.hy = .4;
     const lg = ease(u / .4) * (1 - ease((u - d + .5) / .5)); tertawa(H, t, lg); H.hy = -.42;
-    const tunjuk = t > kata(8, 'buahmu'), b = kata(8, 'menanam');
+    const tunjuk = t > kata(8, 'buahmu'), b = kata(8, 'menanam'); H.face.sipit = tunjuk; R.face.keringat = true;
     H.hands = tunjuk ? [V(-1.05, 2.1 + Math.sin(t * 9) * .1, .45), V(.5, 1.3, .3)] : [V(-1.02, 1.85, .48), V(.16, 1.33, .45)];
     if (talking(t, b, a + d - .2)) H.face.open = clamp(.35 + env(t) * .7);
     if (t < b) shot(K.dua, K.dua2, u / (b - a)); else if (!tunjuk) shot(K.hendra, K.hendra2, (t - b) / 2.5); else shot(K.dua2, K.dua, k);
   } else if (n === 9) {
     langit('siang', 'sore', ease(u / 1.2)); taruh(raka, -.9, 1.3, .15); taruh(hendra, 1.25, 1.55, -.55);
     pegangHP = true; R.hands = [V(-.55, 1.3, .15), V(.42, 1.55, .5)]; R.face.open = talking(t, kata(9, 'kita'), a + d) ? clamp(env(t)) : 0; R.hz = .06; R.face.brow = .5;
-    H.hands = [V(.2, 1.52, .5), V(-.2, 1.6, .46)]; H.face.frown = true; H.face.brow = -.2; H.hy = -.4;
+    H.hands = [V(.2, 1.52, .5), V(-.2, 1.6, .46)]; H.face.sipit = true; H.face.frown = true; H.face.brow = -.2; H.hy = -.4;
     shot(K.raka, K.raka2, k);
   } else if (n === 10) {
     const q = clamp(u / d); if (q < .3) langit('sore', 'malam', ease(q / .3)); else if (q < .55) langit('malam', 'sore', ease((q - .3) / .25)); else langit('sore', 'siang', ease((q - .55) / .25));
@@ -388,7 +475,7 @@ export function frame(t) {
   }
   const siapa = bicaraSiapa(t);
   for (const [who, p] of [['r', R], ['h', H]]) {
-    if (siapa === who) { p.face.open = clamp(.12 + env(t) * .85); p.face.laugh = p.face.laugh && n === 8 && t < kata(8, 'menanam'); p.hands[1].y += Math.sin(t * 5.2) * .07; p.hands[1].x += Math.sin(t * 3.1) * .05; p.hy += Math.sin(t * 2.6) * .05; p.bob += Math.abs(Math.sin(t * 5.2)) * .012; }
+    if (siapa === who) { p.face.open = clamp(.12 + env(t) * .85); p.face.laugh = p.face.laugh && n === 8 && t < kata(8, 'menanam'); if (n === 22) p.face.open = clamp(.1 + env(t) * .6); p.hands[1].y += Math.sin(t * 5.2) * .07; p.hands[1].x += Math.sin(t * 3.1) * .05; p.hy += Math.sin(t * 2.6) * .05; p.bob += Math.abs(Math.sin(t * 5.2)) * .012; }
   }
   const kunciAdegan = n + (n === 1 && t >= kata(1, 'tiga') ? 'b' : '') + (n === 11 && t >= kata(11, 'satu') ? 'b' : '');
   const reset = kunciAdegan !== pegasKunci || t < pegasT || t - pegasT > .1, dt = Math.min(1 / 30, Math.max(0, t - pegasT)); pegasKunci = kunciAdegan; pegasT = t;
@@ -400,6 +487,8 @@ export function frame(t) {
   if (raka.g.visible && pegangHP) { phone.visible = true; const p = raka.arms[1].hand.position; phone.position.set(p.x, p.y + .14, p.z + .09); phone.rotation.set(-.12, -.18, -.08); }
   if (raka.g.visible && pegangGembor) { can.visible = true; const p = raka.arms[0].hand.position; can.position.set(p.x - .03, p.y - .2, p.z); can.rotation.set(0, 0, 0); }
   baling.forEach((b, i) => (b.rotation.y = t * 40 + i));
+  if (hujan.visible) jatuhHujan(t);
+  sorot(t, n, a, d);
   renderer.render(scene, cam);
 }
-window.CERITA = { S, W: kata, DUR };
+window.CERITA = { S, W: kata, DUR, idPada };
