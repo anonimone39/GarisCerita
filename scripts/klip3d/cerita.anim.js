@@ -288,6 +288,7 @@ export function frame(t) {
   if (raka.g.visible && pegangGembor) { can.visible = true; const p = raka.arms[0].hand.position; can.position.set(p.x - .03, p.y - .2, p.z); can.rotation.set(0, 0, 0); }
   baling.forEach((b, i) => (b.rotation.y = t * 40 + i));
   if (hujan.visible) jatuhHujan(t);
+  hidup(t, hujan.visible || n === 22 || n === 24);
   sorot(t, n, a, d);
   renderer.render(scene, cam);
 }

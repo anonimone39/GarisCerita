@@ -25,10 +25,54 @@ const grp = (parent = scene, x = 0, y = 0, z = 0) => { const g = new THREE.Group
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 // ---------- lingkungan ----------
-mesh(box(80, 1, 80), '#6fae46', scene, 0, -.5, 0);
-for (const bx of [-3.4, 0, 3.4]) { mesh(box(2.2, .34, 7), '#8a5a30', scene, bx, .1, -3, .04); mesh(box(.5, .06, 7), '#4ab0e0', scene, bx + 1.55, .03, -3); }
-for (let i = 0; i < 260; i++) { const x = rnd() * 24 - 12, z = rnd() * 16 - 4; const b = mesh(new THREE.ConeGeometry(.05, .22 + rnd() * .15, 5), '#579a34', scene, x, .1, z); b.rotation.z = rnd() - .5; }
-for (let i = 0; i < 9; i++) mesh(cyl(.45, .45, .06, 8), '#c9c9c2', scene, -.3 + Math.sin(i * 1.3) * .35, .03, 1.2 + i * 1.05, .03);
+let acak2 = 911; const rn = () => (acak2 = (acak2 * 48271) % 2147483647) / 2147483647;
+function tekstur(w, h, gambar, ulangX = 1, ulangY = 1) { const c = document.createElement('canvas'); c.width = w; c.height = h; gambar(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(ulangX, ulangY); t.anisotropy = 8; return t; }
+const bercak = (x, w, h, warna, n, r0, r1) => { for (let i = 0; i < n; i++) { const px = rn() * w, py = rn() * h, r = r0 + rn() * (r1 - r0); x.fillStyle = warna[Math.floor(rn() * warna.length)]; for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { x.beginPath(); x.ellipse(px + dx, py + dy, r, r * (.5 + .13 * (i % 3)), i % 6, 0, 7); x.fill(); } } };
+const texRumput = tekstur(1024, 1024, (x, w, h) => { x.fillStyle = '#6aa83f'; x.fillRect(0, 0, w, h); bercak(x, w, h, ['rgba(130,190,70,.55)', 'rgba(70,135,40,.45)', 'rgba(150,200,80,.35)'], 260, 18, 80); bercak(x, w, h, ['rgba(150,120,60,.30)', 'rgba(120,95,45,.22)'], 40, 14, 50);
+  for (let i = 0; i < 5200; i++) { const px = rn() * w, py = rn() * h; x.strokeStyle = ['#4f8a2c', '#86c24a', '#9fd25c', '#5c9a34'][i % 4]; x.lineWidth = 2.4; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rn() - .5) * 8, py - 5 - rn() * 10); x.stroke(); } }, 12, 12);
+const texTanah = tekstur(512, 1024, (x, w, h) => { x.fillStyle = '#8a5a30'; x.fillRect(0, 0, w, h); bercak(x, w, h, ['rgba(60,35,15,.45)', 'rgba(165,112,62,.45)', 'rgba(105,68,36,.5)'], 420, 5, 34); bercak(x, w, h, ['#5a371b', '#b88452', '#6e4524', '#c79a66'], 900, 2, 7);
+  x.strokeStyle = 'rgba(55,32,14,.30)'; x.lineWidth = 16; for (let px = 60; px < w; px += 100) { x.beginPath(); for (let py = 0; py <= h; py += 40) { const q = px + Math.sin(py * .025 + px) * 9; py ? x.lineTo(q, py) : x.moveTo(q, py); } x.stroke(); } }, 1, 2);
+const tanahMat = new THREE.MeshToonMaterial({ map: texTanah, gradientMap: grad });
+mesh(box(80, 1, 80), new THREE.MeshToonMaterial({ map: texRumput, gradientMap: grad }), scene, 0, -.5, 0);
+const texAir = tekstur(256, 1024, (x, w, h) => { x.fillStyle = '#4ab0e0'; x.fillRect(0, 0, w, h); for (let i = 0; i < 150; i++) { x.strokeStyle = i % 3 ? 'rgba(255,255,255,.55)' : 'rgba(20,110,170,.45)'; x.lineWidth = 3 + rn() * 4; const px = rn() * w, py = rn() * h, L = 20 + rn() * 50; for (const dy of [-h, 0, h]) { x.beginPath(); x.moveTo(px, py + dy); x.quadraticCurveTo(px + 14, py + dy + L / 2, px, py + dy + L); x.stroke(); } } });
+const airMat = new THREE.MeshBasicMaterial({ map: texAir });
+const benda = new THREE.Object3D();
+function sebar(geo, material, n, isi) { const m = new THREE.InstancedMesh(geo, material, n); for (let i = 0; i < n; i++) { benda.position.set(0, -99, 0); benda.rotation.set(0, 0, 0); benda.scale.set(1, 1, 1); const warna = isi(i, benda); benda.updateMatrix(); m.setMatrixAt(i, benda.matrix); if (warna) m.setColorAt(i, new THREE.Color(warna)); } m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; }
+for (const bx of [-3.4, 0, 3.4]) {
+  mesh(new THREE.BoxGeometry(2.2, .34, 7), tanahMat, scene, bx, .1, -3, .04);
+  for (const d of [-1, 1]) { const bibir = mesh(new THREE.CylinderGeometry(.11, .11, 7, 10), '#7a4c27', scene, bx + d * 1.08, .25, -3, .02); bibir.rotation.x = Math.PI / 2; }
+  mesh(box(.5, .06, 7), airMat, scene, bx + 1.55, .03, -3);
+  sebar(new THREE.IcosahedronGeometry(1, 0), mat('#ffffff'), 420, (i, o) => { o.position.set(bx + (rn() - .5) * 2.05, .27 + rn() * .02, -3 + (rn() - .5) * 6.9); o.rotation.set(rn() * 3, rn() * 3, rn() * 3); const s = .02 + rn() * rn() * .075; o.scale.set(s, s * .7, s); return ['#6b4222', '#9a683a', '#7d4f29', '#b07c4a'][i % 4]; });
+  sebar(new THREE.BoxGeometry(.018, .012, .22), mat('#ffffff'), 130, (i, o) => { o.position.set(bx + (rn() - .5) * 1.9, .29, -3 + (rn() - .5) * 6.6); o.rotation.set(0, rn() * 3, (rn() - .5) * .4); return ['#e2c173', '#c9a356', '#efd596'][i % 3]; });
+}
+// rumpun rumput: helai melengkung yang bergoyang
+const angin = { value: 0 }, kuat = { value: 1 };
+function rumpunGeo() { const pos = [], col = []; const bawah = new THREE.Color('#47802a'), atas = new THREE.Color('#b4e064');
+  for (let h = 0; h < 7; h++) { const a = h * 2.4, r = .02 + (h % 3) * .035, tinggi = .2 + (h % 4) * .06, rebah = .08 + (h % 3) * .05, cx = Math.cos(a), cz = Math.sin(a), lebar = .024;
+    const titik = (k) => [cx * (r + rebah * k * k), tinggi * (k - .15 * k * k), cz * (r + rebah * k * k)]; const sisi = (p, w, d) => [p[0] - cz * w * d, p[1], p[2] + cx * w * d];
+    const seg = [0, .55, 1]; for (let j = 0; j < 2; j++) { const k0 = seg[j], k1 = seg[j + 1], p0 = titik(k0), p1 = titik(k1), w0 = lebar * (1 - k0 * .9), w1 = lebar * (1 - k1 * .9);
+      for (const [p, k] of [[sisi(p0, w0, -1), k0], [sisi(p0, w0, 1), k0], [sisi(p1, w1, 1), k1], [sisi(p0, w0, -1), k0], [sisi(p1, w1, 1), k1], [sisi(p1, w1, -1), k1]]) { pos.push(...p); const c = bawah.clone().lerp(atas, k); col.push(c.r, c.g, c.b); } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const nr = g.attributes.normal; for (let i = 0; i < nr.count; i++) nr.setXYZ(i, 0, 1, 0); return g; }
+function bergoyang(m) { m.onBeforeCompile = (sh) => { sh.uniforms.uAngin = angin; sh.uniforms.uKuat = kuat; sh.vertexShader = 'uniform float uAngin; uniform float uKuat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvec3 ip = instanceMatrix[3].xyz; float gy = sin(uAngin*2.1 + ip.x*.9 + ip.z*.7) + .5*sin(uAngin*4.3 + ip.z*1.9); float t2 = position.y*position.y; transformed.x += gy*t2*.9*uKuat; transformed.z += gy*t2*.35*uKuat;'); }; return m; }
+const bebas = (x, z) => !([-3.4, 0, 3.4].some((bx) => x > bx - 1.25 && x < bx + 1.95 && z > -6.7 && z < .7) || (Math.abs(x + .3) < .75 && z > .9 && z < 11) || (Math.abs(x) < 2.6 && z > 13.3 && z < 17) || Math.hypot(x + 2.05, z - 1.5) < .55);
+const titikBebas = (x0, x1, z0, z1) => { for (let i = 0; i < 40; i++) { const x = x0 + rn() * (x1 - x0), z = z0 + rn() * (z1 - z0); if (bebas(x, z)) return [x, z]; } return [30, 30]; };
+sebar(rumpunGeo(), bergoyang(new THREE.MeshToonMaterial({ vertexColors: true, side: THREE.DoubleSide, gradientMap: grad })), 3600, (i, o) => { const [x, z] = i < 2400 ? titikBebas(-7, 7, -7.3, 10) : titikBebas(-14, 14, -15, 15); o.position.set(x, 0, z); o.rotation.y = rn() * 6.3; const s = .65 + rn() * .75; o.scale.set(s, s * (.8 + rn() * .6), s); return ['#ffffff', '#e4f5c8', '#fff4c0', '#d2ecd0'][i % 4]; });
+// bunga, kerikil, batu pijakan
+const bungaGeo = new THREE.CircleGeometry(.055, 6); bungaGeo.rotateX(-Math.PI / 2);
+const posBunga = Array.from({ length: 220 }, () => titikBebas(-8, 8, -7, 11));
+sebar(new THREE.CylinderGeometry(.008, .008, .2, 4), mat('#4f8a2c'), 220, (i, o) => { o.position.set(posBunga[i][0], .1, posBunga[i][1]); });
+sebar(bungaGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide }), 220, (i, o) => { o.position.set(posBunga[i][0], .2 + (i % 3) * .012, posBunga[i][1]); o.rotation.x = .3; return ['#ffffff', '#ffe25a', '#ff9ec4', '#ffffff', '#ffb04a'][i % 5]; });
+sebar(sph(.022, 8), mat('#d98a10'), 220, (i, o) => { o.position.set(posBunga[i][0], .212 + (i % 3) * .012, posBunga[i][1]); });
+sebar(new THREE.IcosahedronGeometry(1, 0), mat('#ffffff'), 260, (i, o) => { const [x, z] = titikBebas(-8, 8, -7, 11); o.position.set(x, .02, z); o.rotation.set(rn() * 3, rn() * 3, 0); const s = .025 + rn() * .06; o.scale.set(s, s * .55, s); return ['#cfcabd', '#a8a293', '#dedacc'][i % 3]; });
+for (let i = 0; i < 9; i++) mesh(cyl(.45, .5, .07, 9), '#cfcdc3', scene, -.3 + Math.sin(i * 1.3) * .35, .035, 1.2 + i * 1.05, .03);
+// kupu-kupu
+const kupu = ['#ffb02e', '#ffffff', '#ff7ab0', '#8fd3ff'].map((w, i) => { const g = new THREE.Group(); scene.add(g); const sayap = [-1, 1].map((d) => { const p = new THREE.Group(); g.add(p); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(d * .06, .13, d * .2, .12, d * .16, 0); sh.bezierCurveTo(d * .19, -.1, d * .06, -.1, 0, 0); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: w, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; p.add(m); return p; }); return { g, sayap, i }; });
+function hidup(t, hujan = false) {
+  angin.value = t; kuat.value = hujan ? 2.4 : 1;
+  texAir.offset.y = -(t * (hujan ? .5 : .16)) % 1;
+  tanahMat.color.set(hujan ? '#b9aa9c' : '#ffffff');
+  for (const k of kupu) { k.g.visible = !hujan; const a = t * (.5 + k.i * .11) + k.i * 2.1; k.g.position.set([-2.2, 1.9, -1.7, 2.6][k.i] + Math.sin(a) * 1.1, .7 + Math.sin(a * 2.3) * .25 + k.i * .08, [2.6, 3.4, .9, .9][k.i] + Math.cos(a * .8) * .8); k.g.rotation.y = a + 1.6; k.sayap.forEach((s, j) => (s.rotation.z = (j ? -1 : 1) * (.2 + Math.abs(Math.sin(t * 17 + k.i)) * 1.1))); }
+}
 function pepaya(x, z, ripe, s = 1) {
   const g = grp(scene, x, 0, z); g.scale.setScalar(s); mesh(cyl(.12, .18, 2.8), '#b79a6a', g, 0, 1.4, 0, .03);
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, arm = grp(g, 0, 2.8, 0); arm.rotation.y = a; const st = mesh(cyl(.03, .03, 1.1, 6), '#4a7a2a', arm, .5, .18, 0); st.rotation.z = -1.25; const lf = mesh(sph(.42, 12), '#4f9a38', arm, 1.05, .34, 0, .03); lf.scale.set(1.3, .22, .85); }
