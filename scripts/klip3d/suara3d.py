@@ -21,7 +21,7 @@ NAS = [
  [('n', 'Pembeli pun berdatangan, dan langsung memesan untuk panen berikutnya.')],
  [('n', 'Pak Hendra melepas topinya.'), ('h', 'Raka, ajari saya cara pakai alatmu.')],
  [('n', 'Raka tertawa.'), ('r', 'Boleh, Pak. Tapi ajari saya juga cara Bapak mencari pembeli.')],
- [('n', 'Pengalaman dan teknologi, kalau digabung, hasilnya manis. Kamu tim Pak Hendra atau tim Raka? Tulis di komentar, dan subscribe GarisCerita!')],
+ [('n', 'Pengalaman dan teknologi, kalau digabung, hasilnya manis. Kamu tim Pak Hendra atau tim Raka? Tulis di komentar!')],
 ]
 async def ucap(teks, who, mp3):
     rate, pitch = SUARA[who]
@@ -51,7 +51,7 @@ for li, baris in enumerate(NAS):
         vo.append(x); t += len(x) / SR
         gap = .22 if si < len(baris) - 1 else (.6 if li in (0, 8, 9, 11) else .34)
         vo.append(np.zeros(int(gap * SR))); t += len(vo[-1]) / SR
-vo = np.concatenate(vo); DUR = round(len(vo) / SR + 3.0, 2); N = int(DUR * SR)
+vo = np.concatenate(vo); DUR = round(len(vo) / SR + 2.0, 2); N = int(DUR * SR)
 vo = np.pad(vo, (0, N - len(vo)))
 S = {}
 for w in WORDS: S.setdefault(w['line'] + 1, w['s'])
@@ -97,7 +97,6 @@ for i in range(2): pop(kata(7, 'ia') + i * .55 + .5)
 for k, m in enumerate((72, 76, 79, 84)): taruh(fx, nada(mt(m), 1.1, .005, 3.5), kata(11, 'satu') + .9 + k * .08, .12)
 pop(kata(11, 'satu') + .45, .45)
 for k in range(10): taruh(fx, nada(mt(76 + [0, 4, 7, 12, 16][k % 5]), .5, .003, 7), S[10] + .2 + k * .16, .08)
-for at in (DUR - 4.2,): ding(at, .22); ding(at + .5, .18)
 # ---------- campur ----------
 env = np.abs(vo); b, a_ = signal.butter(1, 6 / (SR / 2)); env = signal.filtfilt(b, a_, env)
 duck = 1 - .68 * np.clip(env / .05, 0, 1)

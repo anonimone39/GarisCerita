@@ -6,7 +6,7 @@
 #big{position:absolute;left:0;width:1080px;top:270px;text-align:center;font-size:96px;line-height:1.12;font-weight:800;color:#ffd23a;-webkit-text-stroke:18px #17171b;paint-order:stroke fill;white-space:pre-line}
 #subbtn{position:absolute;left:290px;top:1570px;width:500px;height:120px;border-radius:30px;background:#e0261c;border:7px solid #17171b;color:#fff;font-weight:800;font-size:60px;line-height:120px;text-align:center}
 #logo{position:absolute;left:30px;top:34px;width:172px}</style>
-<img id="logo" src="/logo.png"><div id="card"></div><div id="big"></div><div id="sub"></div><div id="subbtn">SUBSCRIBE</div>
+<img id="logo" src="/logo.png"><div id="card"></div><div id="big"></div><div id="sub"></div>
 <script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
 <script src="/words.js"></script>
 <script type="module">
@@ -14,7 +14,7 @@ window.ENV = await (await fetch('/env.json')).json();
 window.WORDS = WORDS; window.DUR = DURASI;
 const { frame } = await import('/cerita_scene.js');
 const { S, W } = window.CERITA;
-const card = document.getElementById('card'), sub = document.getElementById('sub'), big = document.getElementById('big'), btn = document.getElementById('subbtn');
+const card = document.getElementById('card'), sub = document.getElementById('sub'), big = document.getElementById('big');
 const KATA = [];
 for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1]; if (w.w.toLowerCase() === 'pe' && nx && nx.w.startsWith('ha')) { KATA.push({ ...w, w: 'pH' + nx.w.slice(2), e: nx.e }); i++; } else KATA.push(w); }
 const chunks = []; let c = [];
@@ -44,7 +44,6 @@ window.renderFrame = (t) => {
   if (n === 12 && t > W(12, 'manis')) h = 'MANIS SEKALI!';
   if (n === 16) h = 'TIM PAK HENDRA\nATAU TIM RAKA?';
   big.textContent = h; big.style.fontSize = n === 16 ? '82px' : '96px';
-  btn.style.display = t > DURASI - 4.3 ? 'block' : 'none'; btn.style.transform = 'scale(' + (1 + Math.sin(t * 7) * .03) + ')';
 };
 window.ready = true;
 </script>
