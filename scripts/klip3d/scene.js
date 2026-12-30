@@ -65,6 +65,18 @@ sebar(bungaGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.Doub
 sebar(sph(.022, 8), mat('#d98a10'), 220, (i, o) => { o.position.set(posBunga[i][0], .212 + (i % 3) * .012, posBunga[i][1]); });
 sebar(new THREE.IcosahedronGeometry(1, 0), mat('#ffffff'), 260, (i, o) => { const [x, z] = titikBebas(-8, 8, -7, 11); o.position.set(x, .02, z); o.rotation.set(rn() * 3, rn() * 3, 0); const s = .025 + rn() * .06; o.scale.set(s, s * .55, s); return ['#cfcabd', '#a8a293', '#dedacc'][i % 3]; });
 for (let i = 0; i < 9; i++) mesh(cyl(.45, .5, .07, 9), '#cfcdc3', scene, -.3 + Math.sin(i * 1.3) * .35, .035, 1.2 + i * 1.05, .03);
+// pagar pembatas kebun Raka dan kebun Pak Hendra, dengan pintu kecil dan papan nama
+const BX = 2.08;
+const tiang = (z, t = 1.05) => { mesh(cyl(.07, .085, t, 8), '#8a5a2c', scene, BX, t / 2, z, .018); mesh(new THREE.ConeGeometry(.1, .14, 8), '#6e431d', scene, BX, t + .06, z, .012); };
+for (const [z0, z1] of [[-7.4, -1.65], [-.35, .95]]) { const n = Math.ceil((z1 - z0) / .72); for (let i = 0; i <= n; i++) tiang(z0 + (z1 - z0) * i / n);
+  for (const y of [.42, .8]) mesh(box(.07, .1, z1 - z0), '#d9a55a', scene, BX, y, (z0 + z1) / 2, .016); }
+tiang(-1.65, 1.25); tiang(-.35, 1.25);
+{ const pintu = grp(scene, BX, 0, -1.65); pintu.rotation.y = -1.15; for (const y of [.42, .8]) mesh(box(.06, .09, 1.15), '#d9a55a', pintu, 0, y, .6, .014); for (const z of [.15, .62, 1.1]) mesh(box(.07, .8, .1), '#c58f48', pintu, 0, .55, z, .014); }
+const papanNama = (teks, warna, x, y, z, putar) => { const t = tekstur(640, 200, (c) => { c.fillStyle = warna; c.fillRect(0, 0, 640, 200); c.strokeStyle = '#3a240e'; c.lineWidth = 22; c.strokeRect(0, 0, 640, 200); c.fillStyle = '#fff8e6'; c.textAlign = 'center'; c.font = 'bold 66px sans-serif'; const b = teks.split('|'); b.forEach((l, i) => c.fillText(l, 320, b.length > 1 ? 88 + i * 74 : 124)); });
+  const g = grp(scene, x, y, z); g.rotation.y = putar; mesh(box(1.12, .37, .07), '#7a4c22', g, 0, 0, 0, .018); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.08, .34), new THREE.MeshBasicMaterial({ map: t })); m.position.z = .04; g.add(m); };
+tiang(1.0, 1.75);
+papanNama('KEBUN RAKA', '#2f7a3a', BX - .6, 1.62, 1.05, .12);
+papanNama('KEBUN|PAK HENDRA', '#9a5a1e', BX + .6, 1.16, 1.05, -.12);
 // kupu-kupu
 const kupu = ['#ffb02e', '#ffffff', '#ff7ab0', '#8fd3ff'].map((w, i) => { const g = new THREE.Group(); scene.add(g); const sayap = [-1, 1].map((d) => { const p = new THREE.Group(); g.add(p); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(d * .06, .13, d * .2, .12, d * .16, 0); sh.bezierCurveTo(d * .19, -.1, d * .06, -.1, 0, 0); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: w, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; p.add(m); return p; }); return { g, sayap, i }; });
 function hidup(t, hujan = false) {
