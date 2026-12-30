@@ -39,3 +39,8 @@ Subscribe GarisCerita dan nyalakan lonceng 🔔 untuk cerita berikutnya!
 Video: `petani-pepaya-3d-v2.mp4` (sekitar 95 detik). Suara: `scripts/klip3d/suara3d.py` (narator, Pak Hendra bernada rendah, Raka bernada tinggi), lalu `render_cerita.sh`.
 
 Judul: Ditertawakan Pakai HP, Panennya Bikin Kaget! 🍈😱 | Animasi 3D
+
+## Versi 3D panjang (2 menit 47 detik, tanpa subscribe)
+Video: `petani-pepaya-3d-panjang.mp4`. Narasi lengkap ada di `scripts/klip3d/suara3d.py` (NAS dan BARU, urutan di URUT).
+Tambahan cerita: hujan deras, kebun Pak Hendra tergenang, potongan tanah yang menjelaskan akar, Pak Hendra minta bantuan, pesan penutup.
+Catatan fakta: akar pepaya peka terhadap genangan (pengetahuan umum, belum dicek lewat pencarian).
