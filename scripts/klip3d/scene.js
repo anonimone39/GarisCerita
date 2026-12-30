@@ -282,7 +282,7 @@ function tokoh(kind) {
     g.updateMatrixWorld(true);
     arms.forEach((a, i) => {
       const S = torso.localToWorld(V(a.d * .34, .7, 0)); g.worldToLocal(S);
-      const [E, H] = ik(S, p.hands[i].clone(), .43, .43, V(a.d * 1, -.35, -.55));
+      const [E, H] = ik(S, p.hands[i].clone(), .43, .43, V(a.d * .4, -.2, -1));
       setSeg(a.up, S, E); setSeg(a.lo, E, H); a.sj.position.copy(S); a.ej.position.copy(E); a.hand.position.copy(H);
       a.hand.quaternion.setFromUnitVectors(V(0, -1, 0), H.clone().sub(E).normalize());
       if (a.watch) { a.watch.position.copy(E.clone().lerp(H, .78)); a.watch.quaternion.setFromUnitVectors(V(0, 0, 1), H.clone().sub(E).normalize()); }

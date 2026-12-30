@@ -14,7 +14,7 @@ const pegas = {}; let pegasKunci = '', pegasT = -9;
 function halus(nama, target, dt, reset) {
   const skalar = typeof target === 'number'; let p = pegas[nama];
   if (!p || reset) p = pegas[nama] = { x: skalar ? target : target.clone(), v: skalar ? 0 : V(0, 0, 0) };
-  const om = 17, z = .82, n = 4, h = dt / n;
+  const om = 10.5, z = 1.0, n = 4, h = dt / n;
   for (let i = 0; i < n && !reset; i++) {
     if (skalar) { p.v += (om * om * (target - p.x) - 2 * z * om * p.v) * h; p.x += p.v * h; }
     else { p.v.addScaledVector(target.clone().sub(p.x), om * om * h).multiplyScalar(1 - 2 * z * om * h); p.x.addScaledVector(p.v, h); }
@@ -116,12 +116,18 @@ function sorot(t, n, a, d) {
 }
 
 // ---------- gerak dasar ----------
-const HANDS = () => [V(-.5, 1.12, .08), V(.5, 1.12, .08)];
+const HANDS = () => [V(-.47, .99, .05), V(.47, .99, .05)];
+// gerak wajar: tangan santai turun di samping badan, angkatan dan rentangan tangan tidak berlebihan
+function rapikan(h) {
+  if (h.y < 1.35 && Math.abs(h.x) > .42 && h.z < .35) return V(Math.sign(h.x) * .47, .99, h.z * .6);
+  const x = Math.abs(h.x) > .55 ? Math.sign(h.x) * (.55 + (Math.abs(h.x) - .55) * .25) : h.x;
+  return V(x, h.y > 1.7 ? 1.7 + (h.y - 1.7) * .35 : h.y, h.z);
+}
 const FEET = () => [{ x: -.17, y: 0, z: 0 }, { x: .17, y: 0, z: 0 }];
 const wajahDasar = (t, off) => ({ laugh: false, open: 0, blink: kedip(t, off), lx: 0, ly: 0, brow: .15, frown: false });
 function dasar(t, off) { const i = Math.sin(t * 2.2 + off); return { bob: i * .008, breath: i * .008, tilt: 0, twist: 0, lean: 0, sway: Math.sin(t * 1.2 + off) * .012, hx: 0, hy: 0, hz: 0, hands: HANDS(), feet: FEET(), face: wajahDasar(t, off) }; }
-function jalanKaki(p, ph, kuat) { p.feet = [-1, 1].map((s) => { const q = ph + (s > 0 ? Math.PI : 0); return { x: s * .17, z: Math.sin(q) * .26 * kuat, y: Math.max(0, Math.cos(q)) * .16 * kuat, rx: -Math.max(0, Math.cos(q)) * .25 * kuat }; }); p.bob += Math.abs(Math.sin(ph)) * .07 * kuat; p.tilt += .07 * kuat; p.twist = Math.sin(ph) * .09 * kuat; p.hands[0].z += Math.sin(ph) * .22 * kuat; p.hands[1].z -= Math.sin(ph) * .22 * kuat; }
-function tertawa(p, t, k) { const j = Math.abs(Math.sin(t * 8.5)) * k; p.bob += j * .09; p.tilt += -.2 * k + j * .07; p.lean = Math.sin(t * 4.25) * .06 * k; p.sway += Math.sin(t * 4.25) * .045 * k; p.hx = -.14 * k + j * .1; p.hz = Math.sin(t * 4.25) * .12 * k; p.face.laugh = k > .5; p.face.open = k > .5 ? .7 + Math.abs(Math.sin(t * 8.5)) * .3 : p.face.open; p.face.brow = k; }
+function jalanKaki(p, ph, kuat) { p.feet = [-1, 1].map((s) => { const q = ph + (s > 0 ? Math.PI : 0); return { x: s * .17, z: Math.sin(q) * .25 * kuat, y: Math.max(0, Math.cos(q)) * .1 * kuat, rx: -Math.max(0, Math.cos(q)) * .18 * kuat }; }); p.bob += Math.abs(Math.sin(ph)) * .032 * kuat; p.tilt += .035 * kuat; p.twist = Math.sin(ph) * .045 * kuat; p.hands[0].z += Math.sin(ph) * .2 * kuat; p.hands[1].z -= Math.sin(ph) * .2 * kuat; }
+function tertawa(p, t, k) { const j = Math.abs(Math.sin(t * 7)) * k; p.bob += j * .035; p.tilt += -.09 * k + j * .035; p.lean = Math.sin(t * 3.5) * .02 * k; p.sway += Math.sin(t * 3.5) * .015 * k; p.hx = -.07 * k + j * .05; p.hz = Math.sin(t * 3.5) * .045 * k; p.face.laugh = k > .5; p.face.open = k > .5 ? .7 + Math.abs(Math.sin(t * 8.5)) * .3 : p.face.open; p.face.brow = k; }
 const taruh = (c, x, z, ry) => { c.g.visible = true; c.g.position.set(x, 0, z); c.g.rotation.y = ry; };
 function shot(a, b, k) { const pos = V(...a[0]).lerp(V(...b[0]), ease(k)), look = V(...a[1]).lerp(V(...b[1]), ease(k)); cam.position.copy(pos); cam.lookAt(look); }
 const K = {
@@ -150,10 +156,10 @@ export function frame(t) {
   hujan.visible = false; genang.forEach((g) => (g.visible = false)); potongan.visible = false; cangkul.forEach((c) => (c.visible = false)); daunHendra(0);
   if (n === 21) {
     langit('mendung'); hujan.visible = true; taruh(raka, -1.0, 1.3, .1); taruh(hendra, 1.2, 1.5, -.3);
-    R.hands = [V(-.6, 1.5, .3), V(.25, 2.9, .3)]; H.hands = [V(-.25, 2.9, .3), V(.6, 1.5, .3)]; R.face.open = .3; R.face.brow = .7; H.face.open = .35; H.face.brow = .8; R.hx = -.2; H.hx = -.2;
+    R.hands = [V(-.47, .99, .05), V(.25, 2.9, .35)]; H.hands = [V(-.25, 2.9, .35), V(.47, .99, .05)]; R.face.open = .3; R.face.brow = .7; H.face.open = .35; H.face.brow = .8; R.hx = -.2; H.hx = -.2;
   } else if (n === 22) {
     langit('mendung'); hujan.visible = u < 2.2; genang.forEach((g) => (g.visible = true)); daunHendra(ease(u / 3));
-    taruh(hendra, 3.0, 1.3, -.25); H.hands = [V(-.35, 2.62, .42), V(.35, 2.62, .42)]; H.face.sedih = true; H.face.keringat = true; H.hx = .12; H.tilt = .1; H.face.open = .25; H.hz = Math.sin(t * 2.4) * .08;
+    taruh(hendra, 3.0, 1.3, -.25); H.hands = [V(-.47, .99, .05), V(.16, 2.0, .55)]; H.face.sedih = true; H.face.keringat = true; H.hx = .12; H.tilt = .1; H.face.open = .25; H.hz = Math.sin(t * 1.4) * .035;
   } else if (n === 23) {
     langit('mendung', 'siang', ease(u / d)); genang.forEach((g) => (g.visible = true)); daunHendra(1); taruh(raka, -1.0, 1.25, .2);
     R.hands = [V(-.8, 1.2, .45), V(.5, 1.55, .5)]; R.face.open = .35; R.face.brow = .6; R.tilt = .08; pegangHP = true;
@@ -278,9 +284,10 @@ export function frame(t) {
     R.bob += Math.abs(Math.sin(t * 4)) * .03; H.bob += Math.abs(Math.cos(t * 4)) * .03;
     shot(K.lebar2, K.lebar, k);
   }
+  if (![7, 12, 14, 15, 21].includes(n)) for (const p of [R, H]) p.hands = p.hands.map(rapikan);
   const siapa = bicaraSiapa(t);
   for (const [who, p] of [['r', R], ['h', H]]) {
-    if (siapa === who) { p.face.open = clamp(.12 + env(t) * .85); p.face.laugh = p.face.laugh && n === 8 && t < kata(8, 'menanam'); if (n === 22) p.face.open = clamp(.1 + env(t) * .6); p.hands[1].y += Math.sin(t * 5.2) * .07; p.hands[1].x += Math.sin(t * 3.1) * .05; p.hy += Math.sin(t * 2.6) * .05; p.bob += Math.abs(Math.sin(t * 5.2)) * .012; }
+    if (siapa === who) { p.face.open = clamp(.12 + env(t) * .85); p.face.laugh = p.face.laugh && n === 8 && t < kata(8, 'menanam'); if (n === 22) p.face.open = clamp(.1 + env(t) * .6); if (p.hands[1].y < 1.2) p.hands[1] = V(.4, 1.3, .42); p.hands[1].y += Math.sin(t * 3.4) * .035; p.hy += Math.sin(t * 1.9) * .025; }
   }
   const kunciAdegan = n + (n === 1 && t >= kata(1, 'tiga') ? 'b' : '') + (n === 11 && t >= kata(11, 'satu') ? 'b' : '');
   const reset = kunciAdegan !== pegasKunci || t < pegasT || t - pegasT > .1, dt = Math.min(1 / 30, Math.max(0, t - pegasT)); pegasKunci = kunciAdegan; pegasT = t;
