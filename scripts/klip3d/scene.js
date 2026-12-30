@@ -73,9 +73,34 @@ function hidup(t, hujan = false) {
   tanahMat.color.set(hujan ? '#b9aa9c' : '#ffffff');
   for (const k of kupu) { k.g.visible = !hujan; const a = t * (.5 + k.i * .11) + k.i * 2.1; k.g.position.set([-2.2, 1.9, -1.7, 2.6][k.i] + Math.sin(a) * 1.1, .7 + Math.sin(a * 2.3) * .25 + k.i * .08, [2.6, 3.4, .9, .9][k.i] + Math.cos(a * .8) * .8); k.g.rotation.y = a + 1.6; k.sayap.forEach((s, j) => (s.rotation.z = (j ? -1 : 1) * (.2 + Math.abs(Math.sin(t * 17 + k.i)) * 1.1))); }
 }
+// daun pepaya menjari (mengikuti gambar acuan pemilik channel)
+const texDaun = tekstur(512, 512, (x) => {
+  const cx = 256, cy = 326, titik = (deg, r) => [cx + Math.sin(deg * Math.PI / 180) * r, cy - Math.cos(deg * Math.PI / 180) * r];
+  const cuping = [[-138, 150], [-94, 232], [-48, 262], [0, 312], [48, 262], [94, 232], [138, 150]];
+  const p = [titik(-168, 46)];
+  cuping.forEach(([a, L]) => { p.push(titik(a - 21, L * .36), titik(a - 10, L * .60), titik(a - 17, L * .77), titik(a - 6, L * .70), titik(a, L), titik(a + 6, L * .70), titik(a + 17, L * .77), titik(a + 10, L * .60), titik(a + 21, L * .36)); });
+  p.push(titik(168, 46), titik(180, 24));
+  x.beginPath(); p.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath();
+  const g = x.createRadialGradient(cx, cy, 10, cx, cy, 300); g.addColorStop(0, '#b6dd3c'); g.addColorStop(.35, '#62b232'); g.addColorStop(.75, '#2f8a2c'); g.addColorStop(1, '#1d6a27');
+  x.fillStyle = g; x.fill(); x.lineJoin = 'round'; x.lineWidth = 11; x.strokeStyle = '#10381a'; x.stroke();
+  x.lineCap = 'round';
+  cuping.forEach(([a, L]) => { x.strokeStyle = '#b9d94e'; x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy); x.lineTo(...titik(a, L * .88)); x.stroke(); x.lineWidth = 4;
+    for (const [k, d] of [[.42, -1], [.42, 1], [.62, -1], [.62, 1]]) { x.beginPath(); x.moveTo(...titik(a, L * k)); x.lineTo(...titik(a + d * 11, L * (k + .14))); x.stroke(); } });
+  x.fillStyle = '#e4f27a'; x.beginPath(); x.arc(cx, cy, 14, 0, 7); x.fill();
+});
+function geoDaun(ukuran) { const g = new THREE.PlaneGeometry(ukuran, ukuran, 10, 10); g.rotateX(-Math.PI / 2); g.rotateY(-Math.PI / 2); g.translate(ukuran * .137, 0, 0);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)) / ukuran; p.setY(i, p.getY(i) - ukuran * .2 * r * r + ukuran * .05 * Math.abs(p.getZ(i)) / ukuran); } g.computeVertexNormals(); return g; }
+const gDaun = geoDaun(1.55);
+const matDaun = () => new THREE.MeshToonMaterial({ map: texDaun, emissive: '#5a5a5a', emissiveMap: texDaun, gradientMap: grad, side: THREE.DoubleSide, alphaTest: .5 });
+function daun(parent, x, y, z, skala = 1, miring = -.5) { const m = new THREE.Mesh(gDaun, matDaun()); m.position.set(x, y, z); m.scale.setScalar(skala); m.rotation.z = miring; m.userData.miring = miring; m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: texDaun, alphaTest: .5 }); parent.add(m); return m; }
+let DAUN_TEMPAT = () => {};
 function pepaya(x, z, ripe, s = 1) {
+  const pucuk = mesh(cyl(.07 * s, .12 * s, .3 * s), '#8fb83c', scene, x, 2.9 * s, z);
   const g = grp(scene, x, 0, z); g.scale.setScalar(s); mesh(cyl(.12, .18, 2.8), '#b79a6a', g, 0, 1.4, 0, .03);
-  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, arm = grp(g, 0, 2.8, 0); arm.rotation.y = a; const st = mesh(cyl(.03, .03, 1.1, 6), '#4a7a2a', arm, .5, .18, 0); st.rotation.z = -1.25; const lf = mesh(sph(.42, 12), '#4f9a38', arm, 1.05, .34, 0, .03); lf.scale.set(1.3, .22, .85); }
+  // dua tingkat daun dengan tangkai panjang, seperti mahkota pepaya
+  for (let i = 0; i < 13; i++) { const atas = i >= 8; const a = atas ? (i - 8) / 5 * Math.PI * 2 + .5 : i / 8 * Math.PI * 2, L = atas ? .55 : .98 + (i % 2) * .16, h = atas ? .62 + (i % 2) * .1 : .2 + (i % 3) * .1;
+    const arm = grp(g, 0, 2.98, 0); arm.rotation.y = a; const tangkai = mesh(cyl(.022, .038, Math.hypot(L, h), 6), '#8fb83c', arm, L / 2, h / 2, 0); tangkai.rotation.z = -Math.atan2(L, h);
+    const lf = daun(arm, L, h, 0, atas ? .7 : .92 + (i % 3) * .07, atas ? -.22 : -.52); DAUN_TEMPAT(lf, x); }
   for (let i = 0; i < 7; i++) { const a = i * 2.4; const f = mesh(sph(.19, 16), ripe ? '#f59a22' : '#7ab642', g, Math.cos(a) * .25, 2.55 - i * .15, Math.sin(a) * .25, .025); f.scale.y = 1.45; }
 }
 for (const x of [-3.4, 0, 3.4]) for (const z of [-5.4, -3, -.8]) if (!(x === 0 && z > -1)) pepaya(x, z, z < -4, .95 + rnd() * .2);
@@ -236,7 +261,7 @@ const rose = mesh(cyl(.075, .045, .07, 20), '#216a9e', can, -.48, .19, 0, .01); 
 mesh(new THREE.TorusGeometry(.14, .028, 12, 32, Math.PI), '#216a9e', can, .0, .17, 0, .01);
 // tanaman muda yang disiram
 const muda = grp(scene, -2.05, 0, 1.5); mesh(cyl(.32, .36, .12, 24), '#7a4a28', muda, 0, .06, 0, .015); mesh(cyl(.04, .05, .5, 12), '#8aa04a', muda, 0, .36, 0, .012);
-for (let i = 0; i < 6; i++) { const arm = grp(muda, 0, .6, 0); arm.rotation.y = i * 1.05; const lf = mesh(sph(.17, 20), '#57a93c', arm, .2, .03, 0, .012); lf.scale.set(1.35, .2, .8); lf.rotation.z = .25; }
+for (let i = 0; i < 6; i++) { const arm = grp(muda, 0, .6, 0); arm.rotation.y = i * 1.05; daun(arm, .12, .03, 0, .3, .12); }
 const air = Array.from({ length: 90 }, () => { const m = mesh(sph(.022, 8), new THREE.MeshBasicMaterial({ color: '#9fdcff' }), scene); m.castShadow = false; return m; });
 const riak = mesh(new THREE.TorusGeometry(.18, .012, 8, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true }), scene); riak.rotation.x = -Math.PI / 2;
 
