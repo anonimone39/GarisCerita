@@ -45,6 +45,7 @@ window.renderFrame = (t) => {
   if (n === 12 && t > W(12, 'manis')) h = 'MANIS SEKALI!';
   if (n === 21) h = 'HUJAN DERAS!';
   if (n === 22 && t < W(22, 'aduh')) h = 'KEBUN TERGENANG';
+  if (n === 29) h = 'HUJAN REDA';
   if (n === 23) h = 'KEBUN RAKA\nAMAN';
   if (n === 16) h = 'TIM PAK HENDRA\nATAU TIM RAKA?';
   big.textContent = h; big.style.fontSize = n === 16 ? '82px' : '96px';

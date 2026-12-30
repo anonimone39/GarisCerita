@@ -38,16 +38,17 @@ async def ucap(teks, who, mp3):
         await asyncio.sleep(2 * (n + 1))
     raise SystemExit('TTS gagal: ' + teks)
 BARU = {
- 21: [('n', 'Dua minggu kemudian, hujan deras turun semalaman tanpa henti.')],
- 22: [('n', 'Pagi harinya, kebun Pak Hendra tergenang air. Daun pepayanya mulai layu dan menguning.'), ('h', 'Aduh, akar pepaya saya terendam! Padahal sudah dirawat bertahun-tahun.')],
- 23: [('n', 'Di kebun Raka, air hujan langsung mengalir ke saluran. Bedengannya tidak tergenang sama sekali.')],
+ 21: [('n', 'Dua minggu kemudian, hujan deras turun semalaman. Raka dan Pak Hendra hanya bisa memandanginya dari teras rumah masing-masing.')],
+ 29: [('n', 'Begitu hujan reda, mereka segera melihat kebunnya masing-masing.')],
+ 22: [('n', 'Tetapi kebun Pak Hendra tergenang air. Daun pepayanya mulai layu dan menguning.'), ('h', 'Aduh, akar pepaya saya terendam! Padahal sudah dirawat bertahun-tahun.')],
+ 23: [('n', 'Ternyata kebun Raka aman. Air hujan mengalir ke saluran, dan bedengannya tidak tergenang.')],
  24: [('n', 'Akar pepaya juga perlu bernapas. Kalau terlalu lama terendam, udara di dalam tanah habis, dan akar bisa membusuk.')],
  25: [('n', 'Pak Hendra datang dengan wajah lesu.'), ('h', 'Raka, saya sudah salah menertawakanmu. Bisa bantu saya?'), ('r', 'Tentu, Pak. Ayo kita gali salurannya sama-sama.')],
  26: [('h', 'Lho! Kok buahmu bisa sebesar dan semulus ini?'), ('r', 'Dirawat sesuai kebutuhan tanamannya, Pak. Bukan dikira-kira.')],
  27: [('h', 'Dulu saya pikir pengalaman saja sudah cukup. Ternyata saya masih harus belajar.'), ('r', 'Saya juga, Pak. Tanpa pengalaman Bapak, saya tidak tahu cara menjual hasil panen sebanyak ini.')],
  28: [('n', 'Jadi, jangan buru-buru menertawakan cara baru. Tapi jangan juga melupakan pengalaman orang yang lebih dulu berjuang.')],
 }
-URUT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 21, 22, 23, 24, 25, 10, 11, 26, 12, 13, 14, 15, 27, 28, 16]
+URUT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 21, 29, 23, 22, 24, 25, 10, 11, 26, 12, 13, 14, 15, 27, 28, 16]
 SEMUA = {i + 1: b for i, b in enumerate(NAS)}; SEMUA.update(BARU)
 tmp = tempfile.mkdtemp(); vo = [np.zeros(int(.15 * SR))]; t = .15; WORDS = []
 for idn in URUT:
@@ -62,7 +63,7 @@ for idn in URUT:
         for w, s, d in words:
             s2 = t + max(0, s - lead / SR); WORDS.append({'w': w, 's': round(s2, 3), 'e': round(s2 + d, 3), 'line': li, 'who': who})
         vo.append(x); t += len(x) / SR
-        gap = .26 if si < len(baris) - 1 else (.7 if idn in (1, 9, 21, 23, 24, 10, 12, 28) else .42)
+        gap = .26 if si < len(baris) - 1 else (.7 if idn in (1, 9, 21, 29, 22, 24, 10, 12, 28) else .42)
         vo.append(np.zeros(int(gap * SR))); t += len(vo[-1]) / SR
 vo = np.concatenate(vo); DUR = round(len(vo) / SR + 2.0, 2); N = int(DUR * SR)
 vo = np.pad(vo, (0, N - len(vo)))
@@ -107,19 +108,22 @@ for k in range(1, int(walk / .33)): langkah(S[3] + k * .33)
 air(S[6] + .3, S[7] - .2, .14)
 for n in (4, 5, 6, 7, 9, 13, 15, 24): ding(S[n] + .05)
 # hujan dan guntur
-ha, hz = S[21], S[22]; d = hz - ha + 1.0; tt2 = np.arange(int(d * SR)) / SR
+ha, hz = S[21], S[29]; d = hz - ha + .8; tt2 = np.arange(int(d * SR)) / SR
 taruh(fx, derau(d, 500, 7000) * np.minimum(1, tt2 / 1.2) * np.minimum(1, (d - tt2) / 1.0), ha, .07)
 for k, at in enumerate((ha + .9, ha + 3.0)):
     tt3 = np.arange(int(2.2 * SR)) / SR; taruh(fx, derau(2.2, 30, 160) * np.exp(-tt3 * 1.8), at, .5 - .15 * k)
 for k in range(int((S[25] - S[22]) * 3)): taruh(fx, nada(1100 + rng.random() * 800, .08, .002, 45, (1,)), S[22] + k / 3 + rng.random() * .2, .03)
 for i in range(2): pop(kata(7, 'ia') + i * .55 + .5)
+# cangkulan
+for k in range(int((S[6] - S[5]) / 1.25)): taruh(fx, derau(.16, 60, 600) * np.exp(-np.arange(int(.16 * SR)) / SR * 28), S[5] + .85 + k * 1.25, .42)
+pop(kata(25, 'ayo') + .9, .25)
 for k, m in enumerate((72, 76, 79, 84)): taruh(fx, nada(mt(m), 1.1, .005, 3.5), kata(11, 'satu') + .9 + k * .08, .12)
 pop(kata(11, 'satu') + .45, .45)
 for k in range(10): taruh(fx, nada(mt(76 + [0, 4, 7, 12, 16][k % 5]), .5, .003, 7), S[10] + .2 + k * .16, .08)
 # ---------- campur ----------
 env = np.abs(vo); b, a_ = signal.butter(1, 6 / (SR / 2)); env = signal.filtfilt(b, a_, env)
 duck = 1 - .68 * np.clip(env / .05, 0, 1)
-for a1, z1 in ((S[22], S[23]), (S[25], S[25] + 3.5)): music[int(a1 * SR):int(z1 * SR)] *= .55
+for a1, z1 in ((S[22], S[24]), (S[25], S[25] + 3.5)): music[int(a1 * SR):int(z1 * SR)] *= .55
 music *= .11 / (np.sqrt(np.mean(music ** 2)) / .2 + 1e-9) * duck
 fade = np.minimum(1, np.arange(N) / SR / 1.0) * np.minimum(1, (N - np.arange(N)) / SR / 2.0)
 mix = vo + music * fade + fx
