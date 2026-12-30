@@ -181,7 +181,7 @@ const bgDraw = (ctx, spec, t, cam) => {
   else if (k === 'farm') farmBG(ctx, t, cam, b);
   else if (k === 'track') trackBG(ctx, t, cam, b);
   else if (k === 'garage') garageBG(ctx, t, cam);
-  else if (k === 'deck') deckBG(ctx, t, cam, b);
+  else if (k === 'ladangpepaya') ladangBG(ctx, t, cam, b);
   else if (k === 'dusk') { applyCam(ctx, cam, .08); drawSky(ctx, '#6a4aa0', '#ffc27a', -300, 950); applyCam(ctx, cam, .1); drawSun(ctx, 820, 560, 90, t, 1.2); applyCam(ctx, cam, .55); drawSea(ctx, 930, t, 2600, ['#a07ab0', '#4a5ea0', '#2a3470']); applyCam(ctx, cam, 1); }
 };
 function makeScene(sp) {
@@ -224,7 +224,7 @@ Object.assign(ITEM, KAPAL_ITEMS);
 Object.assign(ITEM, AIR_ITEMS);
 Object.assign(ITEM, TISU_ITEMS);
 Object.assign(ITEM, BATIK_ITEMS);
-Object.assign(ITEM, BAJAK_ITEMS);
+Object.assign(ITEM, PETANI_ITEMS);
 
 // SHOTS.push (scene 0)
 // SHOTS.push (scene 1)
@@ -241,4 +241,3 @@ Object.assign(ITEM, BAJAK_ITEMS);
 // SHOTS.push (scene 12)
 // SHOTS.push (scene 13)
 // SHOTS.push (scene 14)
-// SHOTS.push (scene 15)

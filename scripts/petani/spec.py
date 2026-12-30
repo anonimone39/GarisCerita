@@ -10,7 +10,7 @@ def T(n, off=0): return round(S[n] + off, 2)
 def W(n, word):
     xs = [w['s'] for w in _W if w['line'] == n - 1 and w['w'].lower().startswith(word)]
     return xs[0] if xs else S[n]
-K, SORE = dict(k='kebun'), dict(k='kebun', mode='sore')
+K, SORE = dict(k='ladangpepaya'), dict(k='ladangpepaya', mode='sore')
 FY = 1240
 def P(who, x, pose='idle', face='smile', s=1.25, y=FY, **o): return dict(k='petani', who=who, x=x, y=y, s=s, pose=pose, face=face, **o)
 def IT(k, x, y, s=1.0, **o): return dict(k=k, x=x, y=y, s=s, **o)
@@ -19,7 +19,7 @@ def TX(text, t0, col='#ffd23a', y=470, size=100, dur=1.6): return [text, y, size
 def HK(n, a, b): t0 = S[n]; z = 88 if max(len(a), len(b)) <= 13 else 72; return [[a, 330, z, round(t0 + .1, 2), '#ffd23a', 1, round(t0 + 3.0, 2)], [b, 440, z, round(t0 + .45, 2), '#ffffff', 1, round(t0 + 3.0, 2)]]
 def sc(n, bg, items, kin=(), tags=(), m='bright', tr='whip', sfx=(), **k):
     return dict(s=S[n], e=S[n + 1], tr=tr, m=m, bg=bg, items=items, chars=[], tags=list(tags), kin=list(kin), sfx=list(sfx), **k)
-def TG(text, col, t0, y=470, size=44): return [text, 540, y, col, round(t0, 2), size]
+def TG(text, col, t0, y=470, size=44): return [text, 540, y - 120, col, round(t0, 2), size]
 GREEN, BLUE, RED, BROWN = '#2f7a3a', '#2f63c9', '#d9382a', '#8a5a2e'
 SCENES = [
  sc(1, K, [P('hendra', 290, 'laugh', 'laugh', until=W(1, 'tiga')), P('raka', 790, 'phone', until=W(1, 'tiga')), IT('pohon', 250, FY, 1.35, ripe=True, big=True, at=W(1, 'tiga')), P('hendra', 760, 'shock', 'shock', at=W(1, 'tiga'))], HK(1, 'DITERTAWAKAN', 'PAKAI HP?!') + [TX('3 BULAN KEMUDIAN...', W(1, 'tiga'), '#ffffff', 440, 70, 2.6)], m='tense', sfx=[[W(1, 'tiga'), 'boing', .5]]),
@@ -39,6 +39,6 @@ SCENES = [
  sc(15, SORE, [P('hendra', 330, 'shake', 'laugh'), P('raka', 750, 'shake', 'laugh', f=-1)], tags=[TG('BOLEH, PAK!', BLUE, W(15, 'boleh'), 420, 52), TG('AJARI CARI PEMBELI JUGA', GREEN, W(15, 'tapi'), 530, 42)], m='bright'),
 ]
 last = sc(16, K, [P('hendra', 280, 'hip', s=1.05), P('raka', 800, 'wave', s=1.05), dict(k='subbtn', x=540, y=1500, s=1.2, t0=round(E[16] - 1.8, 2))],
-    [TX('TIM PAK HENDRA', W(16, 'kamu'), y=350, size=72, dur=5.0), TX('ATAU TIM RAKA?', W(16, 'atau'), '#ffffff', 450, 72, 4.6)], [TG('PENGALAMAN + TEKNOLOGI', GREEN, T(16, .4), 560, 40)], m='triumph')
+    [TX('TIM PAK HENDRA', W(16, 'kamu'), y=240, size=72, dur=5.0), TX('ATAU TIM RAKA?', W(16, 'atau'), '#ffffff', 335, 72, 4.6)], [TG('PENGALAMAN + TEKNOLOGI', GREEN, T(16, .4), 560, 40)], m='triumph')
 last['e'] = E[16] + 2.8
 SCENES.append(last)

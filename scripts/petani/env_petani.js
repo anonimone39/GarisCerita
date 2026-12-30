@@ -1,5 +1,5 @@
 // ---------- karakter Raka (petani milenial) & Pak Hendra, serta props kebun pepaya ----------
-function kebunBG(ctx, t, cam, o = {}) {
+function ladangBG(ctx, t, cam, o = {}) {
   applyCam(ctx, cam, .08);
   const sore = o.mode === 'sore';
   const sg = ctx.createLinearGradient(0, -300, 0, 950); sg.addColorStop(0, sore ? '#f0a860' : '#8fd0f4'); sg.addColorStop(1, sore ? '#ffe6b8' : '#eef9ff');
