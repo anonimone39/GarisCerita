@@ -45,6 +45,7 @@ const beli = [pembeli('#3a7a9a'), pembeli('#9a5a8a')];
 
 // ---------- kebun: tahap buah ----------
 function kebun(tahap) {
+  buahBarisLuar(tahap);
   for (const b of BUAH) {
     b.p0 = b.p0 || b.f.position.clone(); b.f.position.copy(b.p0); b.f.rotation.z = 0;
     if (b.x > 1) continue; // kebun Pak Hendra tetap
@@ -63,7 +64,7 @@ const hujan = new THREE.InstancedMesh(new THREE.BoxGeometry(.022, .55, .022), ne
 const tetesH = new THREE.Object3D();
 function jatuhHujan(t) { for (let i = 0; i < 900; i++) { tetesH.position.set(((i * 7.31) % 18) - 9, 9 - ((t * 13 + i * .29) % 9), ((i * 3.77) % 18) - 6); tetesH.rotation.z = -.12; tetesH.updateMatrix(); hujan.setMatrixAt(i, tetesH.matrix); } hujan.instanceMatrix.needsUpdate = true; }
 const genang = [[3.4, -.4, 1.6], [3.0, 1.2, 1.1], [4.3, -2.4, 1.5], [2.3, -1.8, .9], [3.6, -4.4, 1.3]].map(([x, z, r]) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 40), new THREE.MeshBasicMaterial({ color: '#8d8a78', transparent: true, opacity: .88 })); m.rotation.x = -Math.PI / 2; m.position.set(x, .29, z); m.scale.set(1, .75, 1); scene.add(m); return m; });
-function daunHendra(k) { const c = new THREE.Color('#ffffff').lerp(new THREE.Color('#ffc23a'), k); for (const d of DAUN) if (d.x > 1) { d.lf.material.color.copy(c); d.lf.material.emissive.set('#5a5a5a').lerp(new THREE.Color('#8a6410'), k); d.lf.rotation.z = d.lf.userData.miring - .45 * k; } }
+function daunHendra(k) { daunBarisLuar(k); const c = new THREE.Color('#ffffff').lerp(new THREE.Color('#ffc23a'), k); for (const d of DAUN) if (d.x > 1) { d.lf.material.color.copy(c); d.lf.material.emissive.set('#5a5a5a').lerp(new THREE.Color('#8a6410'), k); d.lf.rotation.z = d.lf.userData.miring - .45 * k; } }
 const cangkul = [raka, hendra].map((c) => { const g = grp(c.g, 0, 0, 0); const p = mesh(cyl(.035, .035, 1.5, 10), '#9a6a35', g, 0, 0, 0, .012); p.rotation.x = .9; mesh(rbox(.34, .06, .22, .02), '#6c7078', g, 0, -.47, .62, .012); g.position.set(c === raka ? .2 : -.2, 1.45, .55); return g; });
 const potongan = grp(scene, 0, 0, 14);
 function akar(x) { const g = grp(potongan, x, 0, 0); mesh(cyl(.11, .15, 1.7), '#b79a6a', g, 0, 2.45, 0, .025); for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const arm = grp(g, 0, 3.2, 0); arm.rotation.y = a; daun(arm, .42, Math.sin(i) * .08, 0, .55, -.5); }
@@ -85,8 +86,8 @@ function sorotTokoh(c, jenis, k) {
 }
 const UDARA = [[[9, 11, 13], [0, 1, -2]], [[-7, 8, 12], [-.5, 1.2, -1.5]]];
 const RENCANA = {
-  1: ['dua', 'udara'], 2: ['rendah:h', 'wajah:h'], 3: ['udara', 'badan:r', 'wajah:r'], 4: ['asli', 'dekat:r'], 5: ['tinggi:r', 'asli'], 6: ['asli', 'udara'], 7: ['asli'], 8: ['dua', 'wajah:h', 'dekat:h', 'wajah:r'], 9: ['dekat:r', 'wajah:h'],
-  21: ['udaraHujan', 'rendah:h'], 22: ['genang', 'badan:h', 'wajah:h'], 23: ['tinggi:r', 'wajah:r'], 24: ['potong1', 'potong2', 'potong3'], 25: ['badan:h', 'wajah:h', 'dekat:r'], 10: ['udara', 'asli'], 11: ['wajah:r', 'asli'], 26: ['wajah:h', 'dekat:r'], 12: ['dekat:h', 'wajah:h'], 13: ['udaraPasar', 'asli'], 14: ['asli', 'wajah:h'], 15: ['asli', 'dekat:r'], 27: ['wajah:h', 'wajah:r', 'dua'], 28: ['rendah:h', 'udara'], 16: ['dua', 'udara'],
+  1: ['dua', 'udara'], 2: ['barisHendra', 'wajah:h'], 3: ['barisRaka', 'badan:r', 'wajah:r'], 4: ['asli', 'dekat:r'], 5: ['tinggi:r', 'asli'], 6: ['asli', 'udara'], 7: ['asli'], 8: ['dua', 'wajah:h', 'dekat:h', 'wajah:r'], 9: ['dekat:r', 'wajah:h'],
+  21: ['udaraHujan', 'rendah:h'], 22: ['barisHendra', 'genang', 'wajah:h'], 23: ['tinggi:r', 'wajah:r'], 24: ['potong1', 'potong2', 'potong3'], 25: ['badan:h', 'wajah:h', 'dekat:r'], 10: ['barisRaka', 'asli'], 11: ['wajah:r', 'asli'], 26: ['wajah:h', 'dekat:r'], 12: ['dekat:h', 'wajah:h'], 13: ['udaraPasar', 'asli'], 14: ['asli', 'wajah:h'], 15: ['asli', 'dekat:r'], 27: ['wajah:h', 'wajah:r', 'dua'], 28: ['rendah:h', 'barisSemua'], 16: ['dua', 'barisSemua'],
 };
 function sorot(t, n, a, d) {
   const daftar = RENCANA[n]; if (!daftar) return;
@@ -102,6 +103,10 @@ function sorot(t, n, a, d) {
   if (who) sorotTokoh(who === 'r' ? raka : hendra, jenis, k);
   else if (jenis === 'dua') shot([[3.2, 3.6, 12.2], [0, 1.8, 1.3]], [[-1.6, 2.8, 10], [0, 1.9, 1.4]], k);
   else if (jenis === 'udara') shot(UDARA[n % 2], [[n % 2 ? -3 : 3.5, 6, 12.5], [0, 1.4, 0]], k);
+  // udara tinggi menyapu deretan baris
+  else if (jenis === 'barisRaka') shot([[9, 13, 17], [-7, .5, -3]], [[-13, 15, 19], [-18, .5, -3.5]], k);
+  else if (jenis === 'barisHendra') shot([[-4, 13, 17], [10, .5, -3]], [[18, 15, 19], [21, .5, -3.5]], k);
+  else if (jenis === 'barisSemua') shot([[14, 14, 22], [-1, .5, -3]], [[28, 24, 30], [-1, 0, -4]], k);
   else if (jenis === 'udaraHujan') shot([[8, 9, 14], [0, 1.5, -1]], [[3, 4.6, 12], [0, 1.8, 1]], k);
   else if (jenis === 'udaraPasar') shot([[-7, 8, 13], [0, 1, 2]], [[-1.5, 4, 12], [0, 1.4, 2]], k);
   else if (jenis === 'genang') shot([[7.5, 5.5, 8.5], [3.3, .6, -1]], [[5.6, 2.6, 6.8], [3.3, 1.2, -.6]], k);
@@ -289,7 +294,9 @@ export function frame(t) {
   baling.forEach((b, i) => (b.rotation.y = t * 40 + i));
   if (hujan.visible) jatuhHujan(t);
   hidup(t, hujan.visible || n === 22 || n === 24);
+  scene.fog.near = 30; scene.fog.far = 75;
   sorot(t, n, a, d);
+  if (cam.position.y > 12) { scene.fog.near = 70; scene.fog.far = 190; }
   renderer.render(scene, cam);
 }
 window.CERITA = { S, W: kata, DUR, idPada };
