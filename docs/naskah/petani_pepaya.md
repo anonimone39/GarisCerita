@@ -34,3 +34,8 @@ Subscribe GarisCerita dan nyalakan lonceng 🔔 untuk cerita berikutnya!
 #Shorts #PetaniMilenial #Pepaya #CeritaInspiratif #CeritaPendek #PertanianModern #Stickman #GarisCerita
 
 ⚠️ Cerita ini fiksi dan dibuat untuk hiburan.
+
+## Versi 3D
+Video: `petani-pepaya-3d-v2.mp4` (sekitar 95 detik). Suara: `scripts/klip3d/suara3d.py` (narator, Pak Hendra bernada rendah, Raka bernada tinggi), lalu `render_cerita.sh`.
+
+Judul: Ditertawakan Pakai HP, Panennya Bikin Kaget! 🍈😱 | Animasi 3D
