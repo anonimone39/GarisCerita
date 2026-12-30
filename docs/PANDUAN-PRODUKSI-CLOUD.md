@@ -90,3 +90,7 @@ Perpustakaan props: env_kopi.js (kopi), env_ayam.js (ayam, forest/farm bg), env_
 ## Container baru: pasang ulang alat (minta izin pengguna dulu)
 - `cd kit && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install && python3 -m venv .venv && .venv/bin/pip install numpy scipy soundfile edge-tts pillow sherpa-onnx` (model suara besar tidak diperlukan).
 - `mkdir -p /root/reels/Upload` sebelum render, supaya make.sh membuat versi upload.
+
+## Video 3D (three.js)
+- Set dan tokoh Raka & Pak Hendra: `scripts/klip3d/scene.js`. Cerita pepaya: `cerita.anim.js` + `build_cerita.py`, halaman `cerita.html`.
+- Render: `bash scripts/klip3d/render_cerita.sh` (4 bagian paralel). Audio dan waktu kata dipakai ulang dari video 2D `petani-pepaya`, jadi render versi 2D dulu bila belum ada `/root/reels/Upload/petani-pepaya-upload.mp4`.
