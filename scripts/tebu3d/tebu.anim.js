@@ -48,6 +48,13 @@ function rumahKebun(x, cat, atap) {
   for (let i = 0; i < 5; i++) mesh(cyl(.45, .5, .07, 9), '#cfcdc3', g, -.3, .035, -2.3 - i * 1.0, .03);
   for (let px = -3.8; px <= 3.8; px += .55) { if (Math.abs(px + .3) < .7) continue; mesh(box(.1, .8, .07), '#f4f4f0', g, px, .4, -7.2, .018); }
 }
+// jalan desa di depan rumah
+{ const aspalT = tekstur(512, 512, (x, w, h) => { x.fillStyle = '#5b5e66'; x.fillRect(0, 0, w, h); bercak(x, w, h, ['rgba(40,42,48,.5)', 'rgba(140,144,152,.4)'], 700, 1, 4); }, 26, 1);
+  mesh(box(90, .08, 4.6), new THREE.MeshToonMaterial({ map: aspalT, gradientMap: grad }), scene, 0, .03, -19);
+  for (let x = -43; x <= 43; x += 2.6) mesh(box(1.3, .02, .16), '#f4f4ee', scene, x, .08, -19);
+  for (const z of [-16.45, -21.55]) mesh(box(90, .14, .55), '#c9c6bb', scene, 0, .07, z, .025);
+  for (const x of [-13, 13.5]) { mesh(cyl(.11, .15, 5.6, 10), '#8a8f98', scene, x, 2.8, -22.4, .025); mesh(box(.1, .1, 1.2), '#8a8f98', scene, x, 5.5, -21.9, .015); mesh(sph(.2, 14), '#ffe9a0', scene, x, 5.38, -21.35, .018); }
+}
 rumahKebun(-4.4, '#e9e2c8', '#2f7a5a'); rumahKebun(6.0, '#f0ddb8', '#b0402c');
 // pagar samping halaman belakang
 for (const x of [-8.4, 10.4]) { for (let z = -7.4; z <= 1.2; z += .72) mesh(cyl(.07, .085, 1.0, 8), '#8a5a2c', scene, x, .5, z, .018); for (const y of [.4, .78]) mesh(box(.07, .1, 8.6), '#d9a55a', scene, x, y, -3.1, .016); }

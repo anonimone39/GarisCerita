@@ -48,15 +48,15 @@ function rumpunGeo() { const pos = [], col = []; const bawah = new THREE.Color('
       for (const [p, k] of [[sisi(p0, w0, -1), k0], [sisi(p0, w0, 1), k0], [sisi(p1, w1, 1), k1], [sisi(p0, w0, -1), k0], [sisi(p1, w1, 1), k1], [sisi(p1, w1, -1), k1]]) { pos.push(...p); const c = bawah.clone().lerp(atas, k); col.push(c.r, c.g, c.b); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const nr = g.attributes.normal; for (let i = 0; i < nr.count; i++) nr.setXYZ(i, 0, 1, 0); return g; }
 function bergoyang(m) { m.onBeforeCompile = (sh) => { sh.uniforms.uAngin = angin; sh.uniforms.uKuat = kuat; sh.vertexShader = 'uniform float uAngin; uniform float uKuat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvec3 ip = instanceMatrix[3].xyz; float gy = sin(uAngin*2.1 + ip.x*.9 + ip.z*.7) + .5*sin(uAngin*4.3 + ip.z*1.9); float t2 = position.y*position.y; transformed.x += gy*t2*.9*uKuat; transformed.z += gy*t2*.35*uKuat;'); }; return m; }
-const bebas = (x, z) => !((x > -16.6 && x < -.8 && z > -6.8 && z < .6) || (x > 2.6 && x < 18.4 && z > -6.8 && z < .6) || (Math.abs(x + .3) < .75 && z > .9 && z < 11) || (Math.abs(x) < 4.5 && z > 12 && z < 17) || (Math.abs(x) < 3.6 && z > 28 && z < 33));
+const bebas = (x, z) => !((x > -16.6 && x < -.8 && z > -6.8 && z < .6) || (x > 2.6 && x < 18.4 && z > -6.8 && z < .6) || (Math.abs(x + .3) < .75 && z > .9 && z < 11) || (Math.abs(x) < 4.5 && z > 12 && z < 17) || (Math.abs(x) < 3.6 && z > 28 && z < 33) || (z < -15.6 && z > -22.4));
 const titikBebas = (x0, x1, z0, z1) => { for (let i = 0; i < 40; i++) { const x = x0 + rn() * (x1 - x0), z = z0 + rn() * (z1 - z0); if (bebas(x, z)) return [x, z]; } return [30, 30]; };
-sebar(rumpunGeo(), bergoyang(new THREE.MeshToonMaterial({ vertexColors: true, side: THREE.DoubleSide, gradientMap: grad })), 3600, (i, o) => { const [x, z] = i < 2400 ? titikBebas(-7, 7, -7.3, 10) : titikBebas(-32, 36, -15, 15); o.position.set(x, 0, z); o.rotation.y = rn() * 6.3; const s = .65 + rn() * .75; o.scale.set(s, s * (.8 + rn() * .6), s); return ['#ffffff', '#e4f5c8', '#fff4c0', '#d2ecd0'][i % 4]; });
+sebar(rumpunGeo(), bergoyang(new THREE.MeshToonMaterial({ vertexColors: true, side: THREE.DoubleSide, gradientMap: grad })), 900, (i, o) => { const [x, z] = i < 500 ? titikBebas(-7, 7, -7.3, 10) : titikBebas(-32, 36, -15, 15); o.position.set(x, 0, z); o.rotation.y = rn() * 6.3; const s = .45 + rn() * .4; o.scale.set(s, s * (.8 + rn() * .6), s); return ['#ffffff', '#e4f5c8', '#fff4c0', '#d2ecd0'][i % 4]; });
 // bunga, kerikil, batu pijakan
 const bungaGeo = new THREE.CircleGeometry(.055, 6); bungaGeo.rotateX(-Math.PI / 2);
-const posBunga = Array.from({ length: 220 }, () => titikBebas(-8, 8, -7, 11));
-sebar(new THREE.CylinderGeometry(.008, .008, .2, 4), mat('#4f8a2c'), 220, (i, o) => { o.position.set(posBunga[i][0], .1, posBunga[i][1]); });
-sebar(bungaGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide }), 220, (i, o) => { o.position.set(posBunga[i][0], .2 + (i % 3) * .012, posBunga[i][1]); o.rotation.x = .3; return ['#ffffff', '#ffe25a', '#ff9ec4', '#ffffff', '#ffb04a'][i % 5]; });
-sebar(sph(.022, 8), mat('#d98a10'), 220, (i, o) => { o.position.set(posBunga[i][0], .212 + (i % 3) * .012, posBunga[i][1]); });
+const posBunga = Array.from({ length: 80 }, () => titikBebas(-8, 8, -7, 11));
+sebar(new THREE.CylinderGeometry(.008, .008, .2, 4), mat('#4f8a2c'), 80, (i, o) => { o.position.set(posBunga[i][0], .1, posBunga[i][1]); });
+sebar(bungaGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide }), 80, (i, o) => { o.position.set(posBunga[i][0], .2 + (i % 3) * .012, posBunga[i][1]); o.rotation.x = .3; return ['#ffffff', '#ffe25a', '#ff9ec4', '#ffffff', '#ffb04a'][i % 5]; });
+sebar(sph(.022, 8), mat('#d98a10'), 80, (i, o) => { o.position.set(posBunga[i][0], .212 + (i % 3) * .012, posBunga[i][1]); });
 sebar(new THREE.IcosahedronGeometry(1, 0), mat('#ffffff'), 260, (i, o) => { const [x, z] = titikBebas(-8, 8, -7, 11); o.position.set(x, .02, z); o.rotation.set(rn() * 3, rn() * 3, 0); const s = .025 + rn() * .06; o.scale.set(s, s * .55, s); return ['#cfcabd', '#a8a293', '#dedacc'][i % 3]; });
 for (let i = 0; i < 9; i++) mesh(cyl(.45, .5, .07, 9), '#cfcdc3', scene, -.3 + Math.sin(i * 1.3) * .35, .035, 1.2 + i * 1.05, .03);
 // pagar pembatas kebun Raka dan kebun Pak Hendra, dengan pintu kecil dan papan nama
@@ -332,6 +332,13 @@ function rumahKebun(x, cat, atap) {
   // jalan setapak dan pagar depan
   for (let i = 0; i < 5; i++) mesh(cyl(.45, .5, .07, 9), '#cfcdc3', g, -.3, .035, -2.3 - i * 1.0, .03);
   for (let px = -3.8; px <= 3.8; px += .55) { if (Math.abs(px + .3) < .7) continue; mesh(box(.1, .8, .07), '#f4f4f0', g, px, .4, -7.2, .018); }
+}
+// jalan desa di depan rumah
+{ const aspalT = tekstur(512, 512, (x, w, h) => { x.fillStyle = '#5b5e66'; x.fillRect(0, 0, w, h); bercak(x, w, h, ['rgba(40,42,48,.5)', 'rgba(140,144,152,.4)'], 700, 1, 4); }, 26, 1);
+  mesh(box(90, .08, 4.6), new THREE.MeshToonMaterial({ map: aspalT, gradientMap: grad }), scene, 0, .03, -19);
+  for (let x = -43; x <= 43; x += 2.6) mesh(box(1.3, .02, .16), '#f4f4ee', scene, x, .08, -19);
+  for (const z of [-16.45, -21.55]) mesh(box(90, .14, .55), '#c9c6bb', scene, 0, .07, z, .025);
+  for (const x of [-13, 13.5]) { mesh(cyl(.11, .15, 5.6, 10), '#8a8f98', scene, x, 2.8, -22.4, .025); mesh(box(.1, .1, 1.2), '#8a8f98', scene, x, 5.5, -21.9, .015); mesh(sph(.2, 14), '#ffe9a0', scene, x, 5.38, -21.35, .018); }
 }
 rumahKebun(-4.4, '#e9e2c8', '#2f7a5a'); rumahKebun(6.0, '#f0ddb8', '#b0402c');
 // pagar samping halaman belakang
