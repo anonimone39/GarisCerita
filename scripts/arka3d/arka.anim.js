@@ -120,8 +120,8 @@ const WX = 9.2, warung = grp(scene, WX, 0, -1.72);
 mesh(box(3.4, 2.5, .12), '#8a5a2c', warung, 0, 1.25, 0, .03); mesh(box(1.1, 2.0, .06), '#2a1a10', warung, -.9, 1.0, .07); mesh(box(1.8, .9, .06), '#2a1a10', warung, .75, 1.6, .07);
 for (let i = 0; i < 14; i++) mesh(box(.17, .3, .05), ['#ffd23a', '#e0453b', '#4ab0e0', '#8ac83a'][i % 4], warung, 0 + (i % 7) * .24, 1.85 - Math.floor(i / 7) * .42, .13, .008);
 mesh(rbox(2.0, .12, .5, .03), '#c8964e', warung, .75, 1.08, .3, .015); for (let i = 0; i < 4; i++) mesh(cyl(.16, .16, .34, 14), '#e8c890', warung, .1 + i * .44, 1.32, .3, .012);
-{ const a = mesh(box(3.7, .1, 1.0), '#e0453b', warung, 0, 2.62, .45, .02); a.rotation.x = .3; }
-pasangPapan(papan(['WARUNG MBAK RANI'], 3.0, .5, '#ffd23a', '#7a1a10', 90), warung, 0, 3.05, .35);
+{ const a = mesh(box(3.7, .1, 1.0), '#e0453b', warung, 0, 3.18, .45, .02); a.rotation.x = .2; }
+pasangPapan(papan(['WARUNG MBAK RANI'], 3.0, .5, '#ffd23a', '#7a1a10', 90), warung, 0, 3.62, .35);
 const sapu = grp(scene); mesh(cyl(.03, .03, 1.5, 8), '#c89a4a', sapu, 0, 0, 0, .01); mesh(new THREE.ConeGeometry(.22, .42, 14), '#6a5a2a', sapu, 0, -.9, 0, .012);
 // mulut gang: jalan raya dan proyek
 const MZ = 60, mulut = grp(scene, 0, 0, MZ);
@@ -217,7 +217,7 @@ export function frame(t) {
     sh(S('yakin') - 1.6, S('modal') - .2, (k) => shot([[1.2, 2.5, KZ + 7.0], [.5, 1.35, KZ]], [[.9, 2.3, KZ + 6.0], [.6, 1.4, KZ - .1]], k));
     const mT = BARIS.modal, sasar = mT.w.find(([w]) => w.toLowerCase().startsWith('target'))?.[1] ?? mT.s + 8;
     sh(S('modal') - .2, S('modal') + 4.2, (k) => dekat(T.arka, k, 6.4, 6, 2.35, 1.95));
-    sh(S('modal') + 4.2, sasar, (k) => shot([[-.05, 2.7, KZ + 1.9], [-.05, .74, KZ + .74]], [[-.05, 2.2, KZ + 1.6], [-.05, .74, KZ + .72]], k));
+    sh(S('modal') + 4.2, sasar, (k) => shot([[-.05, 3.35, KZ + 2.45], [-.05, .74, KZ + .74]], [[-.05, 2.95, KZ + 2.15], [-.05, .74, KZ + .72]], k));
     sh(sasar, S('rugi') - .2, (k) => dekat(T.arka, k, 5.4, -10, 2.2, 1.95));
     sh(S('rugi') - .2, ADEGAN[1], (k) => shot([[1.6, 2.2, KZ + 5.4], [.7, 1.45, KZ - .2]], [[1.2, 2.1, KZ + 4.6], [.8, 1.55, KZ - .2]], k));
     matahari = [4, 6, KZ + 4];
