@@ -12,7 +12,7 @@ dasar = scene[:scene.index('for (const bx of [-3.4, 0, 3.4])')]
 alam = antara(scene, '// rumpun rumput', '// daun pepaya menjari')
 i = alam.index('const bebas = '); j = alam.index('const titikBebas')
 alam = alam[:i] + "const bebas = (x, z) => !((x > -16.6 && x < -.8 && z > -6.8 && z < .6) || (x > 2.6 && x < 18.4 && z > -6.8 && z < .6) || (Math.abs(x + .3) < .75 && z > .9 && z < 11) || (Math.abs(x) < 4.5 && z > 12 && z < 17) || (Math.abs(x) < 3.6 && z > 28 && z < 33));\n" + alam[j:]
-latar = antara(scene, 'function rumah(x, z, s = 1) {', '// ---------- kebun diperluas') + 'rumah(-6, -12); rumah(6, -13, 1.1); rumah(-22, -11.5); rumah(22, -11);\n' + antara(scene, 'for (let x = -32; x <= 36', '// sensor IoT')
+latar = antara(scene, 'function rumah(x, z, s = 1) {', '// ---------- kebun diperluas') + 'rumah(-20, -11.5); rumah(22, -11);\n' + antara(scene, 'for (let i = 0; i < 48', '// sensor IoT').replace('z = -16 - rnd() * 6', 'z = -66 - rnd() * 6')
 tokoh = antara(scene, '// ---------- tokoh ----------', '// properti')
 tokoh = sub(tokoh, "const R = kind === 'raka', g = grp(scene),", "const A = kind === 'anak', R = kind === 'raka' || A; let topiH = null; const g = grp(scene),")
 tokoh = sub(tokoh, "const shirtM = R ?", "const shirtM = A ? mat('#f2b632') : R ?")

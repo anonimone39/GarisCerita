@@ -33,6 +33,7 @@ window.renderFrame = (t) => {
   }[n];
   card.style.display = info ? 'block' : 'none'; if (info) card.innerHTML = '<b>' + info[0] + '</b><span>' + info[1] + '</span>';
   let h = '';
+  if (n === 22) h = 'KEBUN DI\nBELAKANG RUMAH';
   if (n === 1) h = 'TINGGI TAPI\nHAMBAR?!';
   if (n === 2) h = 'PAK HENDRA\nPAMER TEBU';
   if (n === 12) h = 'HARI LOMBA';

@@ -28,6 +28,7 @@ L = [
  [('n', 'Musim berikutnya, Pak Hendra yang paling rajin mengecek tebunya.')],
  [('n', 'Jadi, tebu yang tinggi belum tentu manis. Kamu pernah minum es tebu yang hambar? Tulis di komentar!')],
 ]
+BARU = [('n', 'Raka dan Pak Hendra sama-sama menanam tebu di kebun kecil, di belakang rumah mereka masing-masing.')]
 async def ucap(teks, who, mp3):
     rate, pitch = SUARA[who]
     for n in range(8):
@@ -42,8 +43,8 @@ async def ucap(teks, who, mp3):
         except Exception as e: print('ulang', e)
         await asyncio.sleep(2 * (n + 1))
     raise SystemExit('TTS gagal: ' + teks)
-URUT = list(range(1, 22))
-SEMUA = {i + 1: b for i, b in enumerate(L)}
+URUT = [1, 22] + list(range(2, 22))
+SEMUA = {i + 1: b for i, b in enumerate(L)}; SEMUA[22] = BARU
 tmp = tempfile.mkdtemp(); vo = [np.zeros(int(.15 * SR))]; t = .15; WORDS = []
 for idn in URUT:
     baris = SEMUA[idn]; li = idn - 1
@@ -59,7 +60,7 @@ for idn in URUT:
         vo.append(x); t += len(x) / SR
         gap = .26 if si < len(baris) - 1 else (.75 if idn in (1, 3, 7, 11, 13, 14, 15, 17, 19) else .45)
         vo.append(np.zeros(int(gap * SR))); t += len(vo[-1]) / SR
-vo = np.concatenate(vo); DUR = round(len(vo) / SR + 2.0, 2); N = int(DUR * SR)
+vo = np.concatenate(vo); DUR = max(round(len(vo) / SR + 2.0, 2), 120.0); N = int(DUR * SR)
 vo = np.pad(vo, (0, N - len(vo)))
 S = {}
 for w in WORDS: S.setdefault(w['line'] + 1, w['s'])
