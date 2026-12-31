@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,"Liberation Sans",sans-serif;position:relative}canvas{display:block;width:1080px;height:1920px}
+#sub{position:absolute;left:70px;width:940px;top:1380px;text-align:center;font-size:58px;line-height:1.22;font-weight:800;color:#fff;-webkit-text-stroke:11px #17171b;paint-order:stroke fill;text-wrap:balance}
+#sub b{display:block;font-size:36px;letter-spacing:3px}
+#big{position:absolute;left:0;width:1080px;top:270px;text-align:center;font-size:92px;line-height:1.12;font-weight:800;color:#ffd23a;-webkit-text-stroke:18px #17171b;paint-order:stroke fill;white-space:pre-line}
+#tempat{position:absolute;left:50%;transform:translateX(-50%);top:250px;background:#17171bd8;color:#fff;border-radius:40px;padding:14px 40px;font-size:38px;font-weight:700;white-space:nowrap}
+#logo{position:absolute;left:30px;top:34px;width:172px}#hitam{position:absolute;inset:0;background:#000;opacity:0}</style>
+<div id="hitam"></div><img id="logo" src="/logo.png"><div id="tempat"></div><div id="big"></div><div id="sub"></div>
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script src="/data.js"></script>
+<script type="module">
+window.ENV = await (await fetch('/env.json')).json();
+window.DATA = { BARIS, ADEGAN, DURASI, TUMPAH };
+const { frame } = await import('/arka_scene.js');
+const NAMA = { arka: ['ARKA', '#ffb0a8'], bimo: ['BIMO', '#ffd86a'], rani: ['MBAK RANI', '#7ae8d8'], didi: ['BANG DIDI', '#90e8a0'], mandor: ['MANDOR', '#ffc070'], kumis: ['PAK KUMIS', '#d8c8a0'] };
+// potong subtitle: paling banyak 2 baris pendek, putus di tanda baca bila bisa
+const potong = [];
+for (const b of Object.values(BARIS)) { const kata = b.teks.split(' '), n = kata.length, waktu = (i) => b.w[Math.min(b.w.length - 1, Math.round(i * (b.w.length - 1) / Math.max(1, n - 1)))]; let c = [], mulai = 0;
+  kata.forEach((w, i) => { c.push(w); const teks = c.join(' '), sisa = kata.slice(i + 1).join(' '); if (i === n - 1 || (/[.?!]$/.test(w) && teks.length > 20) || (/[,.?!]$/.test(w) && teks.length > 30) || teks.length + (kata[i + 1] || '').length > 46) { potong.push({ who: b.who, s: waktu(mulai)[1], e: waktu(i)[2], teks }); c = []; mulai = i + 1; } }); }
+const sub = document.getElementById('sub'), big = document.getElementById('big'), tempat = document.getElementById('tempat'), hitam = document.getElementById('hitam');
+const LOKASI = ['05.15 · Kamar kontrakan Arka', '06.10 · Gang Mawar', '06.35 · Mulut gang', 'Tak lama kemudian', 'Siang hari'];
+window.renderFrame = (t) => {
+  frame(t);
+  let cur = null; potong.forEach((p, i) => { const sampai = potong[i + 1] ? Math.min(potong[i + 1].s, p.e + .7) : p.e + .7; if (t >= p.s - .05 && t < sampai) cur = p; });
+  sub.innerHTML = cur ? '<b style="color:' + NAMA[cur.who][1] + '">' + NAMA[cur.who][0] + '</b>' + cur.teks : '';
+  const i = ADEGAN.filter((a) => t >= a).length - 1;
+  let h = '';
+  if (t < 3.2) h = 'MODAL RECEH,\nES TEH TUMPAH?!';
+  if (t > TUMPAH && t < TUMPAH + 2) h = 'BRUK!';
+  if (t > DURASI - 2.6) h = 'BERSAMBUNG...\nEPISODE 2';
+  big.textContent = h;
+  const tampil = !h && t - ADEGAN[i] < 3.2 && (i > 0 || t > 3.2);
+  tempat.style.display = tampil || (i === 0 && t >= 3.2 && t < 6.6) ? 'block' : 'none'; tempat.textContent = LOKASI[i];
+  hitam.style.opacity = Math.max(0, Math.min(1, (t - (DURASI - .7)) / .6));
+};
+window.ready = true;
+</script>
