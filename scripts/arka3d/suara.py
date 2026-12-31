@@ -4,8 +4,16 @@ import asyncio, json, os, subprocess, tempfile, pathlib, numpy as np, soundfile 
 from scipy import signal
 H = pathlib.Path(__file__).parent; OUT = pathlib.Path('/root/reels/kerja_arka'); OUT.mkdir(parents=True, exist_ok=True)
 SR = 48000; rng = np.random.default_rng(7)
-ARDI, GADIS = 'id-ID-ArdiNeural', 'id-ID-GadisNeural'
-SUARA = {'arka': (ARDI, '+4%', '+48Hz'), 'bimo': (ARDI, '-2%', '+72Hz'), 'rani': (GADIS, '+4%', '+0Hz'), 'didi': (ARDI, '+0%', '-6Hz'), 'mandor': (ARDI, '-2%', '-22Hz'), 'kumis': (ARDI, '-10%', '-30Hz')}
+# suara "A" pilihan pengguna: multibahasa agar luwes, nada tidak diubah jauh
+def _v(n): return n + 'Neural'
+SUARA = {'arka': (_v('en-US-EmmaMultilingual'), '+2%', '+0Hz'), 'bimo': (_v('en-US-AvaMultilingual'), '+0%', '+12Hz'), 'rani': (_v('id-ID-Gadis'), '+0%', '-6Hz'), 'didi': (_v('en-US-BrianMultilingual'), '+0%', '+0Hz'), 'mandor': (_v('en-AU-WilliamMultilingual'), '-4%', '-10Hz'), 'kumis': (_v('en-US-AndrewMultilingual'), '-8%', '-14Hz')}
+def halus(x):
+    # buang gemuruh, lunakkan desis, sedikit gema ruangan
+    x = signal.sosfilt(signal.butter(2, 75, 'high', fs=SR, output='sos'), x)
+    x = x - .22 * signal.sosfilt(signal.butter(2, [2800, 4800], 'band', fs=SR, output='sos'), x)
+    x = signal.sosfilt(signal.butter(2, 11500, 'low', fs=SR, output='sos'), x)
+    g = np.random.default_rng(3); n = int(.22 * SR); ir = g.standard_normal(n) * np.exp(-np.arange(n) / SR * 28); ir[:int(.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum())
+    return x + .07 * signal.fftconvolve(x, ir)[:len(x)]
 # (kunci, tokoh, waktu mulai paling awal menurut naskah, teks)
 NASKAH = [
  ('hitung', 'arka', .6, 'Seratus empat puluh delapan ribu... tambah kembalian parkir kemarin, pas seratus lima puluh.'),
@@ -54,8 +62,8 @@ tmp = tempfile.mkdtemp(); klip = []; BARIS = {}; t = 0
 for i, (k, who, awal, teks) in enumerate(NASKAH):
     mp3, wav = f'{tmp}/{k}.mp3', f'{tmp}/{k}.wav'
     words = asyncio.run(ucap(teks, who, mp3))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120', wav], check=True)
-    x, _ = sf.read(wav); idx = np.where(np.abs(x) > .01)[0]; lead = max(0, idx[0] - int(.02 * SR)); x = x[lead: idx[-1] + int(.08 * SR)]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', str(SR), wav], check=True)
+    x, _ = sf.read(wav); idx = np.where(np.abs(x) > .01)[0]; lead = max(0, idx[0] - int(.02 * SR)); x = halus(np.concatenate([x[lead: idx[-1] + int(.08 * SR)], np.zeros(int(.15 * SR))]))
     rms = np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)); x = x * min(.13 / rms, .95 / np.abs(x).max())
     f = int(.008 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     mulai = max(awal, t + .35); t = mulai + len(x) / SR
@@ -87,13 +95,13 @@ for at in (.1, 8.8, 19.5):
     for k, (a, b, d) in enumerate(((620, 760, .18), (780, 900, .16), (900, 620, .5))): luncur(a, b, d, .025, at + k * .2)
 for k in range(int(27 / 1.4)): luncur(380, 450, .12, .012, .6 + k * 1.4)
 for k in range(14): denting(.5 + k * .42 + rng.random() * .1)
-A2, A3, A4, A5 = round(S('roda') - .3, 2), round(S('gula') - .7, 2), round(S('gelas') - .7, 2), 137.6
+A2, A3, A4, A5 = round(S('roda') - .3, 2), round(S('gula') - .7, 2), round(S('gelas') - .7, 2), round(S('untung') - 2.2, 2)
 taruh(fx, derau(DUR - A2, 200, 2500), A2, .006)  # suasana luar
 # adegan 2: derit gerobak (ngiiik-krek) dan langkah
 at = A2 + .3
-while at < 52: luncur(900, 1500, .38, .035, at); taruh(fx, derau(.06, 800, 4000) * env(.06, 60), at + .45, .25); at += 1.5
-for k in range(int(24 / .34)): langkah(A2 + k * .34)
-for at in (44.5, 46.0, 47.6, 49.4, 50.8): taruh(fx, derau(.5, 250, 1200) * np.sin(np.pi * np.arange(int(.5 * SR)) / (.5 * SR)) ** 2, at, .09)
+while at < S('rani') - 1.6: luncur(900, 1500, .38, .035, at); taruh(fx, derau(.06, 800, 4000) * env(.06, 60), at + .45, .25); at += 1.5
+for k in range(int((S('rani') - .6 - A2) / .34)): langkah(A2 + k * .34)
+for at in [S('rani') - d for d in (9.1, 7.6, 6.0, 4.2, 2.8)]: taruh(fx, derau(.5, 250, 1200) * np.sin(np.pi * np.arange(int(.5 * SR)) / (.5 * SR)) ** 2, at, .09)
 for k in range(3): taruh(fx, derau(.25, 1500, 6000) * env(.25, 9), S('rani') - 1.0 + k * .32, .07)  # sapu
 # adegan 3: klakson, bor proyek, sepeda, tumpah
 for at in (A3 + .5, A3 + 1.0, 78.6): luncur(430, 430, .22, .05, at, (1, .8, .6, .4))
