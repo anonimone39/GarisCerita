@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,"Liberation Sans",sans-serif;position:relative}canvas{display:block;width:1080px;height:1920px}
+.o{position:absolute;left:0;width:1080px;text-align:center}
+#nama{top:1366px}#nama span{font-size:34px;font-weight:800;color:#17171b;border-radius:30px;padding:6px 28px;letter-spacing:2px}
+#sub{top:1432px;left:70px;width:940px;font-size:70px;line-height:1.18;font-weight:800;color:#fff;-webkit-text-stroke:13px #17171b;paint-order:stroke fill;text-wrap:balance}
+#big{top:250px;font-size:86px;line-height:1.14;font-weight:800;color:#ffd23a;-webkit-text-stroke:18px #17171b;paint-order:stroke fill;white-space:pre-line}
+#ilus{top:96px;font-size:40px;font-weight:800;color:#fff;letter-spacing:8px;-webkit-text-stroke:8px #17171b;paint-order:stroke fill}
+#kartu{position:absolute;left:50%;top:250px;transform:translateX(-50%);background:#fffdf2;border:8px solid #17171b;border-radius:38px;padding:24px 46px;text-align:center;color:#17171b;white-space:nowrap;box-shadow:0 14px 0 #0004}
+#kartu .a{font-size:38px;font-weight:700}#kartu .b{font-size:96px;font-weight:800;line-height:1.15;color:#c8281e}
+#logo{position:absolute;left:30px;top:34px;width:172px}#hitam{position:absolute;inset:0;background:#000;opacity:0}</style>
+<div id="hitam"></div><img id="logo" src="/logo.png"><div class="o" id="ilus"></div><div class="o" id="big"></div><div id="kartu"></div><div class="o" id="nama"></div><div class="o" id="sub"></div>
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script src="/data.js"></script>
+<script type="module">
+window.ENV = await (await fetch('/env.json')).json();
+window.DATA = { BARIS, DURASI };
+const { frame } = await import('/semangka_scene.js');
+const { S, E, B } = window.CERITA;
+const NAMA = { raka: ['RAKA', '#7ee0a0'], hendra: ['PAK HENDRA', '#ffc46a'], vo: ['NARATOR', '#d8dcff'] };
+// potongan pendek 1 baris seperti video acuan, teks dari naskah, waktu dari TTS
+const potong = [];
+for (const b of Object.values(BARIS)) { const kata = b.teks.split(' '), n = kata.length, waktu = (i) => b.w[Math.min(b.w.length - 1, Math.round(i * (b.w.length - 1) / Math.max(1, n - 1)))]; let c = [], mulai = 0;
+  kata.forEach((w, i) => { c.push(w); const teks = c.join(' '); if (i === n - 1 || /[.?!]$/.test(w) && teks.length > 8 || /,$/.test(w) && teks.length > 14 || teks.length + (kata[i + 1] || '').length > 24) { potong.push({ who: b.who, s: waktu(mulai)[1], e: waktu(i)[2], teks }); c = []; mulai = i + 1; } }); }
+const $ = (id) => document.getElementById(id);
+const kartu = (a, b) => [a, b];
+window.renderFrame = (t) => {
+  frame(t);
+  let cur = null; potong.forEach((p, i) => { const sampai = potong[i + 1] ? Math.min(potong[i + 1].s, p.e + .6) : p.e + .6; if (t >= p.s - .05 && t < sampai) cur = p; });
+  $('sub').textContent = cur ? cur.teks : '';
+  $('nama').innerHTML = cur ? '<span style="background:' + NAMA[cur.who][1] + '">' + NAMA[cur.who][0] + '</span>' : '';
+  let big = '', k = null, il = '';
+  const di = (a, z) => t >= a && t < z;
+  if (di(0, 3.4)) big = 'NANAM SEMANGKA KOK\nNGITUNG HARI?!';
+  if (di(S('r1') + 2.4, B.v2)) big = 'SALAH HITUNG =\nRUGI SATU KAMPUNG!';
+  if (di(S('v2') + 5.4, S('r2') - .2)) k = kartu('Menjelang puasa, semangka jadi', 'ASET PANAS 🔥');
+  if (di(S('r2') + 3.5, S('h2') - 1.4)) { k = kartu('Tanam → panen', '65–70 HARI'); il = 'ILUSTRASI'; }
+  if (di(S('h2') + 4.5, B.v3)) { k = kartu('Permintaan saat puasa', '3–5× LIPAT'); il = 'ILUSTRASI'; }
+  if (di(B.v3, S('v3') + 3.2)) big = 'OPERASI H-70\nDIMULAI!';
+  if (di(S('r3') + 2.6, S('h3') - .3)) { k = kartu('📱 Sensor tanah', 'pH 6,2 · 68%'); il = 'ILUSTRASI'; }
+  if (di(E('r4') - 1.4, B.v4)) k = kartu('⏰ Alarm petani', 'H-69!');
+  if (di(B.v4, B.h4)) { k = kartu('Buah sebesar kepalan', 'H-35'); il = 'ILUSTRASI'; }
+  if (di(B.h4, S('h4') + 4.5)) il = 'ILUSTRASI';
+  if (di(B.v5, S('v5') + 4)) k = kartu('Hujan badai datang', 'H-10 ⛈');
+  if (di(S('r6') + .2, B.h5)) k = kartu('Alat Brix (kadar manis)', '12 °Brix');
+  if (di(B.h5, S('h5') + 1.8)) big = 'H-3 RAMADAN\nPANEN RAYA!';
+  if (di(S('v6') + 3.4, B.o1)) il = 'ILUSTRASI';
+  if (di(S('o3') + 4.2, E('o3') + 1.5)) big = 'Tanaman apa yang wajib\npakai strategi waktu?\nTulis di komentar!';
+  if (di(E('o3') + 1.5, DURASI)) big = 'FOLLOW untuk trik\ntani milenial lainnya!';
+  $('big').textContent = big; $('big').style.fontSize = big.split('\n').length > 2 ? '66px' : '82px'; $('ilus').textContent = il;
+  $('kartu').style.display = k ? 'block' : 'none'; if (k) $('kartu').innerHTML = '<div class="a">' + k[0] + '</div><div class="b">' + k[1] + '</div>';
+  $('hitam').style.opacity = Math.max(0, Math.min(1, (t - (DURASI - .7)) / .6));
+};
+window.ready = true;
+</script>
